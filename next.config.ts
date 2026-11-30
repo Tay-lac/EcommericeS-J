@@ -1,7 +1,21 @@
 import type { NextConfig } from "next";
 
+import { securityHeaders } from "./src/config/security-headers";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Don't advertise the framework in an "X-Powered-By" header.
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: securityHeaders({
+          isDev: process.env.NODE_ENV === "development",
+          isPreview: process.env.VERCEL_ENV === "preview",
+        }),
+      },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   images: {
