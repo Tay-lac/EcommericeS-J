@@ -47,18 +47,19 @@ const schema = z
       .default("2026-10"),
     /** Signs Shopify's "product updated" webhooks so only Shopify can refresh our cache. */
     SHOPIFY_WEBHOOK_SECRET: optional(z.string().min(10)),
-    /** Resend API key for emailing form submissions. Secret: set it in Vercel only. */
-    RESEND_API_KEY: optional(z.string().trim().startsWith("re_", "Resend keys start with re_")),
+    /** Gmail address that sends form emails (and receives them unless FORMS_TO_EMAIL is set). */
+    GMAIL_USER: optional(z.email()),
+    /** 16-character Gmail app password. Secret: set it in Vercel only. Spaces are fine. */
+    GMAIL_APP_PASSWORD: optional(
+      z
+        .string()
+        .transform((value) => value.replace(/\s+/g, ""))
+        .pipe(z.string().length(16, "A Gmail app password is 16 letters (spaces optional)")),
+    ),
     /** Judge.me private API token (Judge.me admin > Settings > Integrations > View API token). Secret. */
     JUDGEME_PRIVATE_TOKEN: optional(z.string().trim().min(10)),
-    /** The inbox that receives custom order and contact form emails. */
+    /** Optional: a different inbox to receive custom order and contact form emails. */
     FORMS_TO_EMAIL: optional(z.email()),
-    /**
-     * Who the emails come from. Resend's shared test sender works with no
-     * setup, but only delivers to the email you signed up to Resend with.
-     * After verifying your own domain in Resend, use e.g. "S&J Maker Co. <hello@sjmakerco.com>".
-     */
-    FORMS_FROM_EMAIL: z.string().trim().min(3).default("S&J Maker Co. website <onboarding@resend.dev>"),
   })
   .superRefine((env, ctx) => {
     if (env.COMMERCE_PROVIDER !== "shopify") return;
