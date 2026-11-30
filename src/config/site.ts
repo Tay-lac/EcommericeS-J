@@ -26,10 +26,11 @@ export const siteConfig = {
 
   footerNav: {
     shop: [
-      { label: "Mini furniture", href: "/collections/mini-furniture" },
-      { label: "Stands and shelves", href: "/collections/stands-and-shelves" },
-      { label: "Bag tags and charms", href: "/collections/bag-tags-and-charms" },
-      { label: "Cake toppers", href: "/collections/cake-toppers" },
+      { label: "For Smiski", href: "/collections/for-smiski" },
+      { label: "For Sonny Angel", href: "/collections/for-sonny-angel" },
+      { label: "For Tokidoki", href: "/collections/for-tokidoki" },
+      { label: "Pretend play sets", href: "/collections/play-sets" },
+      { label: "Shop all", href: "/shop" },
     ],
     help: [
       { label: "Custom orders", href: "/custom-orders" },

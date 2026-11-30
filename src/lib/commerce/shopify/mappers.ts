@@ -8,6 +8,7 @@
 import { z } from "zod";
 
 import { catalogConfig } from "@/config/catalog";
+import { shelfHandlesFor } from "@/lib/catalog/shelves";
 import { displayTitle } from "@/lib/catalog/titles";
 
 import { swatchHex } from "../colors";
@@ -214,7 +215,13 @@ export function toProductDetails(product: ShopifyProduct): ProductDetails {
     colorCount: colors.length,
     personalizable: personalization.length > 0,
     availableForSale: product.availableForSale,
-    collectionHandles: product.collections.nodes.map((c) => c.handle).filter((h) => !isHiddenCollection(h)),
+    // Real Shopify collections plus the site's own shelves ("for-smiski", "holiday", ...).
+    collectionHandles: [
+      ...new Set([
+        ...product.collections.nodes.map((c) => c.handle).filter((h) => !isHiddenCollection(h)),
+        ...shelfHandlesFor(product.title, product.tags),
+      ]),
+    ],
     tags: product.tags,
     description: htmlToText(product.descriptionHtml),
     highlights: parseHighlights(product.highlights?.value),

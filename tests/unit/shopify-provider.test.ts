@@ -70,18 +70,35 @@ describe("Shopify provider: catalog", () => {
   });
 
   it("hides Shopify-only and empty collections", async () => {
-    const { shopifyFetch } = fakeShopify(() => ({
-      collections: {
-        nodes: [
-          shopifyCollection(),
-          shopifyCollection({ id: "2", handle: "cnc-metal" }),
-          shopifyCollection({ id: "3", handle: "frontpage" }),
-          shopifyCollection({ id: "4", handle: "empty", products: { nodes: [] } }),
-        ],
-      },
-    }));
+    const { shopifyFetch } = fakeShopify((query) =>
+      query.includes("collections(first: 100")
+        ? {
+            collections: {
+              nodes: [
+                shopifyCollection(),
+                shopifyCollection({ id: "2", handle: "cnc-metal" }),
+                shopifyCollection({ id: "3", handle: "frontpage" }),
+                shopifyCollection({ id: "4", handle: "empty", products: { nodes: [] } }),
+              ],
+            },
+          }
+        : catalogPage([]),
+    );
     const collections = await createShopifyProvider({ shopifyFetch }).getCollections();
     expect(collections.map((c) => c.handle)).toEqual(["mini-furniture"]);
+  });
+
+  it("adds the site's own shelves after real collections", async () => {
+    const { shopifyFetch } = fakeShopify((query) =>
+      query.includes("collections(first: 100")
+        ? { collections: { nodes: [shopifyCollection()] } }
+        : catalogPage([
+            shopifyProduct({ id: "1", handle: "star", title: "Smiski-Inspired Star Bean Bag Chair" }),
+          ]),
+    );
+    const provider = createShopifyProvider({ shopifyFetch });
+    const collections = await provider.getCollections();
+    expect(collections.map((c) => c.handle)).toEqual(["mini-furniture", "for-smiski"]);
   });
 });
 

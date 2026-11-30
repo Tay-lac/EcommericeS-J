@@ -8,7 +8,7 @@ export function FeaturedCollections({ collections }: { collections: Collection[]
   return (
     <Section
       id="collections"
-      title="Shop by collection"
+      title="Shop by what you collect"
       action={{ label: "See all products", href: "/shop" }}
     >
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

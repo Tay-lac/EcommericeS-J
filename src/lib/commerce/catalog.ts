@@ -9,6 +9,8 @@
  * (like "colors offered by these results"). Past a few hundred products,
  * switch searchProducts to the Storefront API's `search` query instead.
  */
+import { seasonalOrder } from "@/lib/catalog/shelves";
+
 import type { ColorOption, Product, ProductDetails, ProductSearch, ProductSearchResult } from "./types";
 
 /** Cards only get the light `Product` shape. */
@@ -58,7 +60,11 @@ const offersColor = (product: ProductDetails, color: string) =>
   product.variants.some((variant) => variant.color?.name.toLowerCase() === color.toLowerCase());
 
 /** Applies the shop page's search, filters and sort to a list of products. */
-export function searchCatalog(all: ProductDetails[], search: ProductSearch): ProductSearchResult {
+export function searchCatalog(
+  all: ProductDetails[],
+  search: ProductSearch,
+  now: Date = new Date(),
+): ProductSearchResult {
   const { query, collection, color, personalized, sort } = search;
 
   // Everything except color narrows the list first, so the color facet only
@@ -85,7 +91,8 @@ export function searchCatalog(all: ProductDetails[], search: ProductSearch): Pro
       ? matches.toSorted(byPrice)
       : sort === "price-desc"
         ? matches.toSorted((a, b) => byPrice(b, a))
-        : matches;
+        : // "Featured" keeps the store's order, with out-of-season pieces (Halloween in December) last.
+          seasonalOrder(matches, now);
 
   return {
     // Sold-out products stay visible but move to the end.

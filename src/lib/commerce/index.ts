@@ -65,6 +65,13 @@ export async function getBestSellers(limit = 4) {
   return getProvider().getBestSellers(limit);
 }
 
+export async function getSeasonalPicks(limit = 4) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  return getProvider().getSeasonalPicks(limit);
+}
+
 export async function getCollections() {
   "use cache";
   cacheLife("hours");

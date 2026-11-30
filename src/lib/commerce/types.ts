@@ -168,6 +168,8 @@ export type CartLineUpdate = { id: string; quantity: number };
 export interface CommerceProvider {
   getFeaturedCollections(): Promise<Collection[]>;
   getBestSellers(limit?: number): Promise<Product[]>;
+  /** In-season holiday pieces (e.g. Christmas in December). Empty when nothing is in season. */
+  getSeasonalPicks(limit?: number): Promise<Product[]>;
   getCollections(): Promise<Collection[]>;
   getCollection(handle: string): Promise<Collection | undefined>;
   searchProducts(search: ProductSearch): Promise<ProductSearchResult>;

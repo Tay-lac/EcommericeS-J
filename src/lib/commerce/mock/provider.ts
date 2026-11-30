@@ -1,6 +1,7 @@
 import type { CommerceProvider, ProductDetails, ProductSearch } from "../types";
 import { relatedProducts, searchCatalog, toCard } from "../catalog";
 import { MAX_QUANTITY } from "@/lib/catalog/cart-line";
+import { seasonalPicks } from "@/lib/catalog/shelves";
 
 import { createMockCartStore } from "./cart";
 import { collections, products } from "./data";
@@ -21,6 +22,9 @@ export const mockProvider: CommerceProvider = {
   },
   async getBestSellers(limit = 4) {
     return bestsellers().slice(0, limit).map(toCard);
+  },
+  async getSeasonalPicks(limit = 4) {
+    return seasonalPicks(bestsellers(), new Date()).slice(0, limit).map(toCard);
   },
   async getCollections() {
     return collections;
