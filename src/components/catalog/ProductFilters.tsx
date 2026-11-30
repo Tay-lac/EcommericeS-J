@@ -31,7 +31,7 @@ export function ProductFilters({ basePath, search, colors, collections, idPrefix
 
   return (
     <div className="grid gap-6">
-      {collections && (
+      {collections && collections.length > 0 && (
         <FilterGroup id={`${idPrefix}-category`} title="Category">
           <li>
             <ChipLink href={href({ collection: undefined })} selected={!search.collection}>

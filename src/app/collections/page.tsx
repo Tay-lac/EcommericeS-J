@@ -25,6 +25,15 @@ export default async function CollectionsPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Collections" }]}
       />
       <Container className="py-12">
+        {collections.length === 0 && (
+          <p className="text-cocoa-600">
+            We&apos;re sorting our prints into collections. Until then, see everything in the{" "}
+            <Link href="/shop" className="font-semibold text-petal-700 underline underline-offset-2">
+              shop
+            </Link>
+            .
+          </p>
+        )}
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {collections.map((collection, index) => (
             <li key={collection.id}>

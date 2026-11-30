@@ -7,12 +7,13 @@ import { ProductGridSkeleton } from "@/components/catalog/ProductGrid";
 import { ProductImage } from "@/components/product/ProductImage";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { handleParams } from "@/lib/catalog/static-params";
 import { getCollection, getCollections } from "@/lib/commerce";
 
 /** Builds every collection page ahead of time. New ones render on first visit. */
 export async function generateStaticParams() {
   const collections = await getCollections();
-  return collections.map((collection) => ({ handle: collection.handle }));
+  return handleParams(collections.map((collection) => collection.handle));
 }
 
 export async function generateMetadata({ params }: PageProps<"/collections/[handle]">): Promise<Metadata> {

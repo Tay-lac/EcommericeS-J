@@ -18,7 +18,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <FeaturedCollections collections={collections} />
+      {collections.length > 0 && <FeaturedCollections collections={collections} />}
       <BestSellers products={bestSellers} />
       <CustomOrderTeaser />
       <Testimonials testimonials={testimonials} />
