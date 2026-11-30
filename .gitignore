@@ -1,4 +1,27 @@
+# dependencies
 node_modules
-.next
+.pnp
+.pnp.*
+
+# next.js / build output
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+coverage/
+test-results/
+playwright-report/
+
+# env files: secrets stay local. Only the example is committed.
 .env*
 !.env.example
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.pnpm-debug.log*
+.vercel

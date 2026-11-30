@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Placeholder art: seasonal and limited">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="400" height="400" fill="#d9cdea"/>
+<svg x="60.0" y="60.0" width="280.0" height="280.0" viewBox="0 0 40 40"><path d="M20 4l4.5 9.5L35 15l-7.5 7.2L29.3 33 20 28l-9.3 5 1.8-10.8L5 15l10.5-1.5z" fill="#fffdf9"/><path d="M20 4l4.5 9.5L35 15l-7.5 7.2L29.3 33 20 28l-9.3 5 1.8-10.8L5 15l10.5-1.5z" fill="url(#l)"/></svg>
+</svg>

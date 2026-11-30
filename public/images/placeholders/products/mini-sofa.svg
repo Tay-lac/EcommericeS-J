@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder art: mini sofa">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="800" height="1000" fill="#d9e7f1"/>
+<svg x="120.0" y="150.0" width="560.0" height="700.0" viewBox="0 0 120 100"><rect x="14" y="40" width="92" height="34" rx="12" fill="#fffdf9"/><rect x="8" y="50" width="20" height="30" rx="8" fill="#fffdf9"/><rect x="92" y="50" width="20" height="30" rx="8" fill="#fffdf9"/><rect x="20" y="80" width="6" height="10" rx="2" fill="#fffdf9"/><rect x="94" y="80" width="6" height="10" rx="2" fill="#fffdf9"/><rect x="8" y="40" width="104" height="50" fill="url(#l)"/></svg>
+</svg>
