@@ -1,11 +1,6 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-
-const steps = [
-  { title: "Tell us what you want", body: "Sizes, colors, names, and a photo if you have one." },
-  { title: "Get a quote and a preview", body: "We reply within 2 days with a price and a 3D render." },
-  { title: "We print it", body: "Pick it up free in Las Cruces, or we ship it to you." },
-];
+import { customOrderSteps } from "@/lib/content/custom-orders";
 
 export function CustomOrderTeaser() {
   return (
@@ -25,7 +20,7 @@ export function CustomOrderTeaser() {
             </ButtonLink>
           </div>
           <ol className="grid gap-3">
-            {steps.map((step, index) => (
+            {customOrderSteps.map((step, index) => (
               <li
                 key={step.title}
                 className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 rounded-card bg-shell px-5 py-4"

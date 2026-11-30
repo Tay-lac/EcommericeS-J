@@ -13,6 +13,8 @@ export const siteConfig = {
     "Mini furniture, display stands, bag tags and cake toppers, designed and 3D printed by our family in Las Cruces, New Mexico.",
   location: "Las Cruces, New Mexico",
   processingTime: "2 to 5 business days",
+  /** The current Shopify storefront. Shoppers go here to pay until checkout is connected (Phase 5). */
+  liveStoreUrl: "https://sjmakerco.com",
 
   mainNav: [
     { label: "Shop", href: "/shop" },

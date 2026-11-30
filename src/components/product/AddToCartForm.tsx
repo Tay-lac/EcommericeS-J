@@ -1,9 +1,11 @@
 "use client";
 
-import { Minus, Plus } from "lucide-react";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, useTransition, type FormEvent } from "react";
 
+import { useCartDrawer } from "@/components/cart/CartProvider";
 import { Button } from "@/components/ui/Button";
+import { QuantityStepper } from "@/components/ui/QuantityStepper";
+import { addToCart } from "@/lib/cart/actions";
 import { buildCartLine, MAX_QUANTITY, validatePersonalization } from "@/lib/catalog/cart-line";
 import type { PersonalizationField, ProductVariant } from "@/lib/commerce/types";
 import { cn, formatMoney } from "@/lib/utils";
@@ -29,7 +31,9 @@ export function AddToCartForm({ variants, personalization }: AddToCartFormProps)
   const [values, setValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [quantity, setQuantity] = useState(1);
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
+  const [isAdding, startAdding] = useTransition();
+  const { openCart } = useCartDrawer();
 
   const variant = variants.find((v) => v.id === variantId) ?? variants[0];
   const hasColors = variants.some((v) => v.color);
@@ -37,7 +41,8 @@ export function AddToCartForm({ variants, personalization }: AddToCartFormProps)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!variant || !canBuy) return;
+    // Ignore double clicks. The button stays enabled so keyboard focus isn't lost.
+    if (!variant || !canBuy || isAdding) return;
 
     const nextErrors: Record<string, string> = {};
     for (const field of personalization) {
@@ -48,21 +53,26 @@ export function AddToCartForm({ variants, personalization }: AddToCartFormProps)
 
     const firstInvalid = personalization.findIndex((field) => nextErrors[field.label]);
     if (firstInvalid !== -1) {
-      setStatus("");
+      setStatus(null);
       formRef.current
         ?.querySelector<HTMLInputElement>(`#${CSS.escape(`${id}-field-${firstInvalid}`)}`)
         ?.focus();
       return;
     }
 
-    // Phase 4 sends this to Shopify's cartLinesAdd. Until then, confirm what would be added.
     const line = buildCartLine(variant.id, quantity, personalization, values);
-    const details = [variant.color?.name, ...line.attributes.map((a) => `${a.key}: ${a.value}`)]
-      .filter(Boolean)
-      .join(", ");
-    setStatus(
-      `Got it: ${line.quantity} × ${details || "this item"}. The cart opens in the next update of the new site.`,
-    );
+    setStatus(null);
+    // A transition keeps the page responsive while the Server Action runs,
+    // and `isAdding` lets the button say what's happening.
+    startAdding(async () => {
+      const result = await addToCart(line);
+      if (result.ok) {
+        setStatus({ tone: "ok", text: "Added to your cart." });
+        openCart();
+      } else {
+        setStatus({ tone: "error", text: result.error });
+      }
+    });
   }
 
   return (
@@ -169,46 +179,24 @@ export function AddToCartForm({ variants, personalization }: AddToCartFormProps)
       })}
 
       <div className="flex flex-wrap items-end gap-3">
-        <div>
-          <span id={`${id}-qty`} className="mb-2 block text-sm font-semibold">
-            Quantity
-          </span>
-          <div
-            role="group"
-            aria-labelledby={`${id}-qty`}
-            className="flex h-12 items-center rounded-full border border-line bg-shell"
-          >
-            <button
-              type="button"
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              disabled={quantity <= 1}
-              aria-label="Decrease quantity"
-              className="grid size-12 place-items-center rounded-full disabled:opacity-40"
-            >
-              <Minus aria-hidden className="size-4" />
-            </button>
-            <output aria-live="polite" className="w-8 text-center font-semibold tabular-nums">
-              {quantity}
-            </output>
-            <button
-              type="button"
-              onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
-              disabled={quantity >= MAX_QUANTITY}
-              aria-label="Increase quantity"
-              className="grid size-12 place-items-center rounded-full disabled:opacity-40"
-            >
-              <Plus aria-hidden className="size-4" />
-            </button>
-          </div>
-        </div>
+        <QuantityStepper value={quantity} onChange={setQuantity} max={MAX_QUANTITY} label="Quantity" />
         <Button type="submit" disabled={!canBuy} className="h-12 min-w-[12rem] flex-1">
-          {canBuy ? "Add to cart" : "Sold out"}
+          {!canBuy ? "Sold out" : isAdding ? "Adding…" : "Add to cart"}
         </Button>
       </div>
 
       {/* The live region is always in the page, so screen readers announce text added to it. */}
       <div role="status">
-        {status && <p className="rounded-media bg-sage-50 px-4 py-3 text-sm">{status}</p>}
+        {status && (
+          <p
+            className={cn(
+              "rounded-media px-4 py-3 text-sm",
+              status.tone === "ok" ? "bg-sage-50" : "bg-petal-50 font-medium text-danger",
+            )}
+          >
+            {status.text}
+          </p>
+        )}
       </div>
     </form>
   );

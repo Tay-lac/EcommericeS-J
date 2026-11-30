@@ -1,5 +1,10 @@
 import type { ColorOption, CommerceProvider, Product, ProductDetails, ProductSearch } from "../types";
+import { MAX_QUANTITY } from "@/lib/catalog/cart-line";
+
+import { createMockCartStore } from "./cart";
 import { collections, products } from "./data";
+
+const cartStore = createMockCartStore(products, MAX_QUANTITY);
 
 /** Cards only get the light `Product` shape, the same as Shopify's card query will return. */
 function toCard(p: ProductDetails): Product {
@@ -125,4 +130,5 @@ export const mockProvider: CommerceProvider = {
       .slice(0, limit)
       .map(toCard);
   },
+  ...cartStore,
 };

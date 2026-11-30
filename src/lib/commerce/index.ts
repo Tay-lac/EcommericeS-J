@@ -5,7 +5,7 @@ import { cacheLife } from "next/cache";
 import { env } from "@/lib/env";
 
 import { mockProvider } from "./mock/provider";
-import type { CommerceProvider, ProductSearch } from "./types";
+import type { CartLineInput, CartLineUpdate, CommerceProvider, ProductSearch } from "./types";
 
 export type * from "./types";
 
@@ -78,4 +78,30 @@ export async function getRelatedProducts(handle: string, limit = 4) {
   "use cache";
   cacheLife("hours");
   return getProvider().getRelatedProducts(handle, limit);
+}
+
+/*
+ * Cart functions are never cached: every shopper has their own cart, and it
+ * changes with every click. Pages reach them through lib/cart, which owns the
+ * cookie that remembers the cart ID.
+ */
+
+export function getCartById(cartId: string) {
+  return getProvider().getCart(cartId);
+}
+
+export function createCart(lines: CartLineInput[]) {
+  return getProvider().createCart(lines);
+}
+
+export function addCartLines(cartId: string, lines: CartLineInput[]) {
+  return getProvider().addCartLines(cartId, lines);
+}
+
+export function updateCartLines(cartId: string, lines: CartLineUpdate[]) {
+  return getProvider().updateCartLines(cartId, lines);
+}
+
+export function removeCartLines(cartId: string, lineIds: string[]) {
+  return getProvider().removeCartLines(cartId, lineIds);
 }
