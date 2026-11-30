@@ -3,6 +3,7 @@
  * so pages and components don't know (or care) which one is answering.
  */
 import { catalogConfig } from "@/config/catalog";
+import { seasonalOrder, seasonalPicks, shelfCollections } from "@/lib/catalog/shelves";
 
 import { relatedProducts, searchCatalog, toCard } from "../catalog";
 import { CartError } from "../errors";
@@ -88,11 +89,17 @@ export function createShopifyProvider({ shopifyFetch, getBuyerIp }: Dependencies
     return products.filter((p) => !isExcludedProduct(p)).map(toProductDetails);
   }
 
+  /** Real Shopify collections first, then the site's own shelves (a real collection wins on a shared handle). */
   async function loadCollections() {
-    const data = await shopifyFetch<{ collections: { nodes: ShopifyCollection[] } }>(COLLECTIONS_QUERY);
-    return data.collections.nodes
+    const [data, catalog] = await Promise.all([
+      shopifyFetch<{ collections: { nodes: ShopifyCollection[] } }>(COLLECTIONS_QUERY),
+      loadCatalog(),
+    ]);
+    const real = data.collections.nodes
       .filter((c) => !isHiddenCollection(c.handle) && hasProducts(c))
       .map(toCollection);
+    const taken = new Set(real.map((c) => c.handle));
+    return [...real, ...shelfCollections(catalog, new Date()).filter((c) => !taken.has(c.handle))];
   }
 
   /** Runs a cart mutation and returns the updated cart, or throws a shopper-friendly CartError. */
@@ -118,8 +125,8 @@ export function createShopifyProvider({ shopifyFetch, getBuyerIp }: Dependencies
     },
 
     async getBestSellers(limit = 4) {
-      // The catalog already comes back in best-selling order.
-      return (await loadCatalog())
+      // The catalog already comes back in best-selling order; out-of-season pieces drop to the end.
+      return seasonalOrder(await loadCatalog(), new Date())
         .filter((p) => p.availableForSale)
         .slice(0, limit)
         .map(toCard);
@@ -131,7 +138,17 @@ export function createShopifyProvider({ shopifyFetch, getBuyerIp }: Dependencies
       handle = decodeHandle(handle);
       if (isHiddenCollection(handle)) return undefined;
       const data = await shopifyFetch<{ collection: ShopifyCollection | null }>(COLLECTION_QUERY, { handle });
-      return data.collection ? toCollection(data.collection) : undefined;
+      if (data.collection) return toCollection(data.collection);
+      // Not a Shopify collection: maybe one of the site's shelves (found even out of season).
+      return shelfCollections(await loadCatalog(), new Date(), { listOnly: false }).find(
+        (c) => c.handle === handle,
+      );
+    },
+
+    async getSeasonalPicks(limit = 4) {
+      return seasonalPicks(await loadCatalog(), new Date())
+        .slice(0, limit)
+        .map(toCard);
     },
 
     async searchProducts(search) {

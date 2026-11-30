@@ -115,6 +115,8 @@ export type Testimonial = {
   quote: string;
   author: string;
   rating: 1 | 2 | 3 | 4 | 5;
+  /** Where the review was left, e.g. "Depop". */
+  source?: string;
   /** True while we show sample copy, so the UI can label it honestly. */
   placeholder?: boolean;
 };
@@ -168,6 +170,8 @@ export type CartLineUpdate = { id: string; quantity: number };
 export interface CommerceProvider {
   getFeaturedCollections(): Promise<Collection[]>;
   getBestSellers(limit?: number): Promise<Product[]>;
+  /** In-season holiday pieces (e.g. Christmas in December). Empty when nothing is in season. */
+  getSeasonalPicks(limit?: number): Promise<Product[]>;
   getCollections(): Promise<Collection[]>;
   getCollection(handle: string): Promise<Collection | undefined>;
   searchProducts(search: ProductSearch): Promise<ProductSearchResult>;

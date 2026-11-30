@@ -1,29 +1,35 @@
 import type { Testimonial } from "@/lib/commerce/types";
 
 /**
- * PLACEHOLDER REVIEWS. Replace with real customer reviews (or a reviews app
- * such as Judge.me) before launch. Never ship invented reviews as real ones.
+ * Real customer reviews, copied word for word from the shop's Depop profile
+ * (kawaiidreamshop), shared by the family on 2026-11-30. Keep quotes exactly
+ * as written, typos and all: editing a customer's words makes them not theirs.
  */
 export const testimonials: Testimonial[] = [
   {
-    id: "t1",
-    quote: "My Smiskis finally have somewhere to sit. The sage beanbag matches my desk perfectly.",
-    author: "Jordan R.",
+    id: "depop-ashleiot",
+    quote:
+      "absolutely LOVE these shelves !! super sweet and communicative seller thank you so so so much!! everything came nicely packaged and in tact :) thank you !!!!! 💖 will be purchasing again when i grow my tokidoki collection !",
+    author: "ashleiot",
     rating: 5,
-    placeholder: true,
+    source: "Depop",
   },
   {
-    id: "t2",
-    quote: "Ordered name tags for all three kids' backpacks. They survived a whole semester.",
-    author: "Priya M.",
+    id: "depop-gmak711shop",
+    quote: "Amazing product! Very well made. Packaged with care and shipped very quickly! Thank you!",
+    author: "gmak711shop",
     rating: 5,
-    placeholder: true,
+    source: "Depop",
   },
   {
-    id: "t3",
-    quote: "The cake topper was the first thing everyone photographed at the party.",
-    author: "Sam T.",
+    id: "depop-trinitybowser216",
+    quote:
+      "Super sweet communicative seller! This seller always accommodates to their customers needs which I appreciate so much!",
+    author: "trinitybowser216",
     rating: 5,
-    placeholder: true,
+    source: "Depop",
   },
 ];
+
+/** Review count on the Depop profile, as of 2026-11-30. Update now and then. */
+export const depopReviewCount = 177;
