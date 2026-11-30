@@ -54,6 +54,8 @@ export type ProductVariant = {
   color?: ColorOption;
   price: Money;
   availableForSale: boolean;
+  /** The photo Shopify links to this variant, if any. Used to preselect the pictured color. */
+  imageUrl?: string;
 };
 
 /**

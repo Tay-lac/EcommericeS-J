@@ -8,7 +8,7 @@ type LogoProps = {
 
 /**
  * Horizontal S&J Maker Co. wordmark, drawn inline so its colors follow the
- * theme tokens (and switch automatically in dark mode). Stand-in logo until
+ * theme tokens. Stand-in logo until
  * the family supplies a final one; files live in public/images/.
  */
 export function Logo({ className, title = "S&J Maker Co." }: LogoProps) {

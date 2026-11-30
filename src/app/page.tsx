@@ -16,6 +16,8 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+const realTestimonials = testimonials.filter((t) => !t.placeholder);
+
 const [city, region] = siteConfig.location.split(",").map((part) => part.trim());
 
 /**
@@ -23,7 +25,7 @@ const [city, region] = siteConfig.location.split(",").map((part) => part.trim())
  * component that only renders what it's given.
  */
 export default async function HomePage() {
-  const [collections, bestSellers] = await Promise.all([getFeaturedCollections(), getBestSellers(4)]);
+  const [collections, bestSellers] = await Promise.all([getFeaturedCollections(), getBestSellers(7)]);
 
   return (
     <>
@@ -41,11 +43,13 @@ export default async function HomePage() {
           websiteJsonLd(env.SITE_URL, siteConfig.name),
         ]}
       />
-      <Hero />
+      {/* The hero shows the top three; the bestseller row continues with the next four. */}
+      <Hero products={bestSellers.slice(0, 3)} />
       {collections.length > 0 && <FeaturedCollections collections={collections} />}
-      <BestSellers products={bestSellers} />
+      {bestSellers.length > 3 && <BestSellers products={bestSellers.slice(3)} />}
       <CustomOrderTeaser />
-      <Testimonials testimonials={testimonials} />
+      {/* Sample reviews never ship as real ones: the section waits for real reviews. */}
+      {realTestimonials.length > 0 && <Testimonials testimonials={realTestimonials} />}
       <MadeInLasCruces />
       <LocalPickup />
     </>
