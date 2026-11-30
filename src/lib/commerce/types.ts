@@ -115,6 +115,8 @@ export type Testimonial = {
   quote: string;
   author: string;
   rating: 1 | 2 | 3 | 4 | 5;
+  /** Where the review was left, e.g. "Depop". */
+  source?: string;
   /** True while we show sample copy, so the UI can label it honestly. */
   placeholder?: boolean;
 };

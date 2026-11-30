@@ -1,9 +1,26 @@
 import { Section } from "@/components/ui/Section";
+import { siteConfig } from "@/config/site";
 import type { Testimonial } from "@/lib/commerce/types";
 
-export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
+const depop = siteConfig.socials.find((s) => s.label === "Depop");
+
+type TestimonialsProps = {
+  testimonials: Testimonial[];
+  /** Total reviews on Depop, shown as a link to the profile. */
+  reviewCount?: number;
+};
+
+export function Testimonials({ testimonials, reviewCount }: TestimonialsProps) {
   return (
-    <Section id="reviews" title="From collectors">
+    <Section
+      id="reviews"
+      title="From collectors"
+      action={
+        reviewCount && depop?.href
+          ? { label: `Read all ${reviewCount} reviews on Depop`, href: depop.href }
+          : undefined
+      }
+    >
       <ul className="grid gap-8 md:grid-cols-3 md:gap-5">
         {testimonials.map((t) => (
           <li key={t.id}>
@@ -16,6 +33,7 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
               <figcaption className="text-sm text-cocoa-600">
                 {t.placeholder && "Placeholder review, "}
                 {t.author}
+                {t.source && `, on ${t.source}`}
               </figcaption>
             </figure>
           </li>

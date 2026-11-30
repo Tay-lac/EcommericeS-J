@@ -10,7 +10,7 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import { getBestSellers, getFeaturedCollections, getSeasonalPicks } from "@/lib/commerce";
-import { testimonials } from "@/lib/content/testimonials";
+import { depopReviewCount, testimonials } from "@/lib/content/testimonials";
 import { env } from "@/lib/env";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/structured-data";
 
@@ -62,7 +62,9 @@ export default async function HomePage() {
       {bestSellers.length > 3 && <BestSellers products={bestSellers.slice(3)} />}
       <CustomOrderTeaser />
       {/* Sample reviews never ship as real ones: the section waits for real reviews. */}
-      {realTestimonials.length > 0 && <Testimonials testimonials={realTestimonials} />}
+      {realTestimonials.length > 0 && (
+        <Testimonials testimonials={realTestimonials} reviewCount={depopReviewCount} />
+      )}
       <MadeInLasCruces />
       <LocalPickup />
     </>
