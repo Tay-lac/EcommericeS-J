@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder art: stacking rainbow">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="800" height="1000" fill="#eef3ea"/>
+<svg x="120.0" y="150.0" width="560.0" height="700.0" viewBox="0 0 120 100"><path d="M14 86 A46 46 0 0 1 106 86" fill="none" stroke="#f4c6cf" stroke-width="9"/><path d="M24 86 A36 36 0 0 1 96 86" fill="none" stroke="#fffdf9" stroke-width="9"/><path d="M34 86 A26 26 0 0 1 86 86" fill="none" stroke="#c8dcea" stroke-width="9"/><path d="M44 86 A16 16 0 0 1 76 86" fill="none" stroke="#b9cfad" stroke-width="9"/><rect x="10" y="36" width="100" height="54" fill="url(#l)"/></svg>
+</svg>

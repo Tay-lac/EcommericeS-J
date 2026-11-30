@@ -5,7 +5,7 @@ import { cacheLife } from "next/cache";
 import { env } from "@/lib/env";
 
 import { mockProvider } from "./mock/provider";
-import type { CommerceProvider } from "./types";
+import type { CommerceProvider, ProductSearch } from "./types";
 
 export type * from "./types";
 
@@ -38,4 +38,44 @@ export async function getBestSellers(limit = 4) {
   "use cache";
   cacheLife("hours");
   return getProvider().getBestSellers(limit);
+}
+
+export async function getCollections() {
+  "use cache";
+  cacheLife("hours");
+  return getProvider().getCollections();
+}
+
+export async function getCollection(handle: string) {
+  "use cache";
+  cacheLife("hours");
+  return getProvider().getCollection(handle);
+}
+
+/**
+ * Cached per unique filter combination. The search object is part of the
+ * cache key, so "/shop?color=Pink" is computed once and then reused.
+ */
+export async function searchProducts(search: ProductSearch) {
+  "use cache";
+  cacheLife("hours");
+  return getProvider().searchProducts(search);
+}
+
+export async function getProduct(handle: string) {
+  "use cache";
+  cacheLife("hours");
+  return getProvider().getProduct(handle);
+}
+
+export async function getProductHandles() {
+  "use cache";
+  cacheLife("hours");
+  return getProvider().getProductHandles();
+}
+
+export async function getRelatedProducts(handle: string, limit = 4) {
+  "use cache";
+  cacheLife("hours");
+  return getProvider().getRelatedProducts(handle, limit);
 }

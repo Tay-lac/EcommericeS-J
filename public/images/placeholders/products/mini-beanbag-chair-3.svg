@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder art: mini beanbag chair, another angle">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="800" height="1000" fill="#fdf0f1"/>
+<ellipse cx="400" cy="790" rx="250" ry="26" fill="rgba(59,47,44,.08)"/>
+<g transform="translate(800 0) scale(-1 1)"><svg x="170" y="250" width="460" height="575" viewBox="0 0 120 100"><path d="M18 90C6 84 8 56 24 46 35 39 36 17 60 15 85 13 90 37 98 47 112 61 114 84 102 90 84 96 36 96 18 90Z" fill="#c9d6be"/><path d="M18 90C6 84 8 56 24 46 35 39 36 17 60 15 85 13 90 37 98 47 112 61 114 84 102 90 84 96 36 96 18 90Z" fill="url(#l)"/></svg></g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder art: snowflake ornament, close-up">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="800" height="1000" fill="#fbf5ec"/>
+<svg x="-160" y="20" width="1120" height="960" viewBox="0 0 120 100"><g stroke="#fffdf9" stroke-width="7" stroke-linecap="round"><path d="M60 12v76M27 31l66 38M27 69l66-38"/></g><circle cx="60" cy="50" r="12" fill="#fffdf9"/><rect x="20" y="10" width="80" height="80" fill="url(#l)"/></svg>
+</svg>

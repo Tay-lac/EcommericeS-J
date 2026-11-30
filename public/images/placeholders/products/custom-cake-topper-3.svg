@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder art: cake topper reading Mia 5, another angle">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="800" height="1000" fill="#fdf0f1"/>
+<ellipse cx="400" cy="790" rx="250" ry="26" fill="rgba(59,47,44,.08)"/>
+<g transform=""><svg x="170" y="250" width="460" height="575" viewBox="0 0 120 100"><text x="60" y="50" text-anchor="middle" font-family="Bricolage Grotesque, ui-sans-serif, sans-serif" font-weight="800" font-size="34" fill="#fffdf9">Mia 5</text><path d="M40 56v36M80 56v36" stroke="#fffdf9" stroke-width="4" stroke-linecap="round"/><rect x="18" y="22" width="84" height="34" fill="url(#l)"/></svg></g>
+</svg>

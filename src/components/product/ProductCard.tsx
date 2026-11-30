@@ -9,6 +9,7 @@ import { ProductImage } from "./ProductImage";
 type ProductCardProps = { product: Product; className?: string; priority?: boolean };
 
 function badgeFor(product: Product) {
+  if (!product.availableForSale) return "Sold out";
   if (product.personalizable) return "Personalize";
   if (product.colorCount > product.colors.length) return `${product.colorCount} colors`;
   return null;
@@ -37,7 +38,10 @@ export function ProductCard({ product, className, priority }: ProductCardProps) 
           alt=""
           priority={priority}
           sizes="(min-width: 980px) 270px, 50vw"
-          className="aspect-[4/5] h-auto w-full object-cover transition-transform duration-500 ease-settle group-hover:scale-[1.04] group-hover:-rotate-[1.5deg]"
+          className={cn(
+            "aspect-[4/5] h-auto w-full object-cover transition-transform duration-500 ease-settle group-hover:scale-[1.04] group-hover:-rotate-[1.5deg]",
+            !product.availableForSale && "opacity-60 grayscale-[40%]",
+          )}
         />
         {badge && (
           <span className="absolute top-2.5 left-2.5 rounded-full bg-shell px-2.5 py-0.5 text-xs font-semibold text-cocoa-900">

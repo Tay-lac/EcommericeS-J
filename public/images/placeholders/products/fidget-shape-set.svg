@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder art: fidget shape set">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="800" height="1000" fill="#d7ece8"/>
+<svg x="120.0" y="150.0" width="560.0" height="700.0" viewBox="0 0 120 100"><circle cx="32" cy="34" r="18" fill="#fffdf9"/><rect x="66" y="16" width="36" height="36" rx="8" fill="#d9cdea"/><path d="M34 90 L56 54 L78 90Z" fill="#f6cfaa"/><rect x="82" y="60" width="26" height="26" rx="13" fill="#fffdf9"/><circle cx="26" cy="28" r="2.2" fill="#a9d6cf"/><circle cx="38" cy="28" r="2.2" fill="#a9d6cf"/><circle cx="26" cy="40" r="2.2" fill="#a9d6cf"/><circle cx="38" cy="40" r="2.2" fill="#a9d6cf"/><circle cx="32" cy="34" r="2.2" fill="#a9d6cf"/><rect x="12" y="14" width="98" height="78" fill="url(#l)"/></svg>
+</svg>

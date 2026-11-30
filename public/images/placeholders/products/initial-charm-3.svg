@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder art: initial charm, letter A, another angle">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="800" height="1000" fill="#eef3ea"/>
+<ellipse cx="400" cy="790" rx="250" ry="26" fill="rgba(59,47,44,.08)"/>
+<g transform=""><svg x="170" y="250" width="460" height="575" viewBox="0 0 120 100"><circle cx="60" cy="16" r="7" fill="none" stroke="#a3948d" stroke-width="3"/><text x="60" y="88" text-anchor="middle" font-family="Bricolage Grotesque, ui-sans-serif, sans-serif" font-weight="800" font-size="78" fill="#fffdf9">A</text><rect x="20" y="24" width="80" height="66" fill="url(#l)"/></svg></g>
+</svg>

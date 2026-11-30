@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder art: wall display shelf, another angle">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="800" height="1000" fill="#fdf0f1"/>
+<ellipse cx="400" cy="790" rx="250" ry="26" fill="rgba(59,47,44,.08)"/>
+<g transform="translate(800 0) scale(-1 1)"><svg x="170" y="250" width="460" height="575" viewBox="0 0 120 100"><rect x="10" y="50" width="100" height="12" rx="3" fill="#fffdf9"/><circle cx="16.0" cy="62" r="5.6" fill="#fffdf9"/><circle cx="27.1" cy="62" r="5.6" fill="#fffdf9"/><circle cx="38.2" cy="62" r="5.6" fill="#fffdf9"/><circle cx="49.3" cy="62" r="5.6" fill="#fffdf9"/><circle cx="60.4" cy="62" r="5.6" fill="#fffdf9"/><circle cx="71.5" cy="62" r="5.6" fill="#fffdf9"/><circle cx="82.6" cy="62" r="5.6" fill="#fffdf9"/><circle cx="93.7" cy="62" r="5.6" fill="#fffdf9"/><circle cx="104.8" cy="62" r="5.6" fill="#fffdf9"/><rect x="10" y="50" width="100" height="18" fill="url(#l)"/></svg></g>
+</svg>
