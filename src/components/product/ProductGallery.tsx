@@ -40,7 +40,7 @@ export function ProductGallery({ images, title }: { images: Image[]; title: stri
                 aria-current={index === active ? "true" : undefined}
                 className={cn(
                   "block w-full overflow-hidden rounded-media border-2 transition-[border-color,opacity] duration-200 ease-settle",
-                  index === active ? "border-fern-700" : "border-transparent opacity-80 hover:opacity-100",
+                  index === active ? "border-berry-700" : "border-transparent opacity-80 hover:opacity-100",
                 )}
               >
                 <ProductImage

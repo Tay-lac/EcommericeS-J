@@ -45,8 +45,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf5ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#1f1a19" },
+    { media: "(prefers-color-scheme: light)", color: "#fff4f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#211a1d" },
   ],
 };
 
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-50 rounded-full bg-fern-700 px-4 py-2 font-semibold text-on-fern focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+          className="sr-only z-50 rounded-full bg-berry-700 px-4 py-2 font-semibold text-on-berry focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
         >
           Skip to content
         </a>

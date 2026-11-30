@@ -112,7 +112,7 @@ export function AddToCartForm({ variants, personalization }: AddToCartFormProps)
                     title={v.color.name}
                     className={cn(
                       "block size-10 rounded-full border-[3px] border-shell shadow-[0_0_0_1px_var(--color-line)] transition-shadow duration-200 ease-settle",
-                      "peer-checked:shadow-[0_0_0_2px_var(--color-fern-700)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-petal-700",
+                      "peer-checked:shadow-[0_0_0_2px_var(--color-berry-700)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-petal-700",
                       !v.availableForSale &&
                         "opacity-50 after:absolute after:top-1/2 after:left-1 after:h-0.5 after:w-8 after:-rotate-45 after:bg-cocoa-600",
                     )}
@@ -160,7 +160,7 @@ export function AddToCartForm({ variants, personalization }: AddToCartFormProps)
                 if (error) setErrors((prev) => ({ ...prev, [field.label]: "" }));
               }}
               className={cn(
-                "h-12 w-full rounded-media border bg-shell px-4 text-base placeholder:text-cocoa-600 focus-visible:border-fern-700",
+                "h-12 w-full rounded-media border bg-shell px-4 text-base placeholder:text-cocoa-600 focus-visible:border-berry-700",
                 error ? "border-danger" : "border-line",
               )}
             />

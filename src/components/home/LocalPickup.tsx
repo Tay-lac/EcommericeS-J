@@ -5,7 +5,7 @@ export function LocalPickup() {
   return (
     <section aria-labelledby="pickup-heading" className="pb-16">
       <Container>
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-card border border-dashed border-cocoa-400 px-6 py-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-card border border-dashed border-petal-300 bg-petal-50/50 px-6 py-5">
           <div>
             <h2 id="pickup-heading" className="text-lg">
               Local to Las Cruces?

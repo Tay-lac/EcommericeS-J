@@ -23,7 +23,7 @@ export const fieldId = (idPrefix: string, name: string) => `${idPrefix}-${name}`
 
 const control =
   "w-full rounded-media border bg-shell px-4 text-base text-cocoa-900 placeholder:text-cocoa-600 " +
-  "transition-colors duration-200 ease-settle focus-visible:border-fern-700";
+  "transition-colors duration-200 ease-settle focus-visible:border-berry-700";
 
 function describedBy(id: string, hint: unknown, error: unknown) {
   return [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
@@ -187,7 +187,7 @@ export function RadioGroupField({
             <span
               className={cn(
                 "block rounded-full border-[1.5px] bg-shell px-4 py-2.5 text-sm font-medium transition-colors duration-200 ease-settle",
-                "peer-checked:border-fern-700 peer-checked:bg-sage-50 peer-checked:font-semibold",
+                "peer-checked:border-berry-700 peer-checked:bg-petal-50 peer-checked:font-semibold",
                 "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-petal-700",
                 error ? "border-danger" : "border-line",
               )}

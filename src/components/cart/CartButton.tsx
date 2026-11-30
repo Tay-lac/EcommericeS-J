@@ -42,7 +42,7 @@ function CartCount() {
       {count > 0 && (
         <span
           aria-hidden
-          className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-fern-700 px-1 text-[0.7rem] font-bold text-on-fern tabular-nums"
+          className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-berry-700 px-1 text-[0.7rem] font-bold text-on-berry tabular-nums"
         >
           {count > 99 ? "99+" : count}
         </span>

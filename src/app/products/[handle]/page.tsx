@@ -103,14 +103,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
 
           <ul className="mt-6 grid gap-3 rounded-card border border-line p-4 text-sm">
             <li className="flex gap-3">
-              <Package aria-hidden className="mt-0.5 size-[18px] flex-none text-fern-700" />
+              <Package aria-hidden className="mt-0.5 size-[18px] flex-none text-berry-700" />
               <span>
                 <strong className="font-semibold">Made to order.</strong> Ready in {siteConfig.processingTime}
                 .
               </span>
             </li>
             <li className="flex gap-3">
-              <MapPin aria-hidden className="mt-0.5 size-[18px] flex-none text-fern-700" />
+              <MapPin aria-hidden className="mt-0.5 size-[18px] flex-none text-berry-700" />
               <span>
                 <strong className="font-semibold">Free local pickup</strong> in Las Cruces, or we ship it to
                 you.

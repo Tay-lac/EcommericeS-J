@@ -1,3 +1,4 @@
+import { Sparkle } from "@/components/brand/Sparkle";
 import { Heart, Layers, PenTool, Package } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -60,7 +61,10 @@ export default async function AboutPage() {
 
       <Container className="grid items-center gap-12 py-14 sm:py-20 md:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="text-sm font-semibold tracking-[0.08em] text-petal-700 uppercase">Our story</p>
+          <p className="flex items-center gap-1.5 text-sm font-semibold tracking-[0.08em] text-petal-700 uppercase">
+            <Sparkle className="size-3.5" />
+            Our story
+          </p>
           <h2 className="mt-2 text-section">Small things, made with a lot of care.</h2>
           <div className="mt-5 grid max-w-[56ch] gap-4 text-cocoa-600">
             <p>
@@ -97,7 +101,7 @@ export default async function AboutPage() {
           {steps.map((step, index) => (
             <li key={step.title} className="rounded-card bg-shell p-6 shadow-rest">
               <div className="flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-full bg-sage-100 text-fern-700">
+                <span className="grid size-11 place-items-center rounded-full bg-sage-100 text-berry-700">
                   <step.icon aria-hidden className="size-5" />
                 </span>
                 <span className="text-sm font-semibold text-cocoa-600">Step {index + 1}</span>
@@ -130,7 +134,7 @@ export default async function AboutPage() {
       </Section>
 
       <Container className="pb-16">
-        <div className="grid items-center gap-8 rounded-panel bg-sage-100 p-[clamp(1.5rem,1rem+3vw,3rem)] md:grid-cols-[1fr_auto]">
+        <div className="grid items-center gap-8 rounded-panel bg-petal-100 p-[clamp(1.5rem,1rem+3vw,3rem)] md:grid-cols-[1fr_auto]">
           <div>
             <h2 className="flex items-center gap-2 text-2xl">
               <Heart aria-hidden className="size-6 text-petal-700" />

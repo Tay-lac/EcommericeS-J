@@ -21,13 +21,13 @@ export function ChipLink({ selected, className, children, ...props }: ChipLinkPr
         "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium whitespace-nowrap",
         "transition-[background-color,border-color] duration-200 ease-settle",
         selected
-          ? "border-fern-700 bg-sage-100 text-cocoa-900"
+          ? "border-berry-700 bg-petal-100 text-cocoa-900"
           : "border-line bg-shell text-cocoa-900 hover:border-petal-300",
         className,
       )}
       {...props}
     >
-      {selected && <Check aria-hidden className="-ml-0.5 size-3.5 text-fern-700" />}
+      {selected && <Check aria-hidden className="-ml-0.5 size-3.5 text-berry-700" />}
       {children}
     </Link>
   );

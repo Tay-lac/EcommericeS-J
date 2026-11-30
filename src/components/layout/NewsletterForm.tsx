@@ -15,7 +15,7 @@ export function NewsletterForm() {
 
   if (done) {
     return (
-      <p role="status" className="mt-4 font-semibold text-fern-700">
+      <p role="status" className="mt-4 font-semibold text-berry-700">
         Thanks! Signups open with the new site launch.
       </p>
     );
@@ -39,7 +39,7 @@ export function NewsletterForm() {
         required
         autoComplete="email"
         placeholder="you@example.com"
-        className="min-w-0 flex-1 basis-48 rounded-full border-[1.5px] border-line bg-shell px-4 py-2.5 text-cocoa-900 placeholder:text-cocoa-600 focus:border-fern-700 focus:outline-none focus-visible:outline-none"
+        className="min-w-0 flex-1 basis-48 rounded-full border-[1.5px] border-line bg-shell px-4 py-2.5 text-cocoa-900 placeholder:text-cocoa-600 focus:border-berry-700 focus:outline-none focus-visible:outline-none"
       />
       <Button type="submit">Subscribe</Button>
     </form>

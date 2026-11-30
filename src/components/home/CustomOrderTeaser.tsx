@@ -6,7 +6,7 @@ export function CustomOrderTeaser() {
   return (
     <section aria-labelledby="custom-heading" className="py-16">
       <Container>
-        <div className="grid items-center gap-10 rounded-panel bg-sage-100 p-[clamp(1.5rem,1rem+3vw,3.5rem)] md:grid-cols-[1fr_1.15fr]">
+        <div className="grid items-center gap-10 rounded-panel bg-petal-100 p-[clamp(1.5rem,1rem+3vw,3.5rem)] md:grid-cols-[1fr_1.15fr]">
           <div>
             <h2 id="custom-heading" className="text-[clamp(1.9rem,1.3rem+2vw,2.9rem)] leading-[1.08]">
               Have an idea we don&apos;t sell yet?
@@ -27,7 +27,7 @@ export function CustomOrderTeaser() {
               >
                 <span
                   aria-hidden
-                  className="row-span-2 font-display text-[1.6rem] leading-none font-extrabold text-fern-700"
+                  className="row-span-2 font-display text-[1.6rem] leading-none font-extrabold text-berry-700"
                 >
                   {index + 1}
                 </span>

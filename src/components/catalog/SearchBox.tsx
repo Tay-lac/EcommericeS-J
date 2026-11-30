@@ -28,7 +28,7 @@ export function SearchBox({ action, search }: SearchBoxProps) {
         placeholder="Search beanbags, bag tags, Sonny Angel..."
         maxLength={80}
         autoComplete="off"
-        className="h-12 w-full rounded-full border border-line bg-shell pr-28 pl-11 text-base placeholder:text-cocoa-600 focus-visible:border-fern-700"
+        className="h-12 w-full rounded-full border border-line bg-shell pr-28 pl-11 text-base placeholder:text-cocoa-600 focus-visible:border-berry-700"
       />
       {search.collection && <input type="hidden" name="collection" value={search.collection} />}
       {search.color && <input type="hidden" name="color" value={search.color} />}
@@ -36,7 +36,7 @@ export function SearchBox({ action, search }: SearchBoxProps) {
       {search.sort !== "featured" && <input type="hidden" name="sort" value={search.sort} />}
       <button
         type="submit"
-        className="absolute top-1.5 right-1.5 bottom-1.5 rounded-full bg-fern-700 px-4 text-sm font-semibold text-on-fern transition-colors duration-200 ease-settle hover:bg-fern-900"
+        className="absolute top-1.5 right-1.5 bottom-1.5 rounded-full bg-berry-700 px-4 text-sm font-semibold text-on-berry transition-colors duration-200 ease-settle hover:bg-berry-900"
       >
         Search
       </button>

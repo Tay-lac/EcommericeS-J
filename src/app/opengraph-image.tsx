@@ -29,10 +29,10 @@ export default async function OpenGraphImage() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        background: "#FBF5EC",
+        background: "#FFF4F7",
         // Faint print-layer lines, the site's signature texture.
-        backgroundImage: "repeating-linear-gradient(0deg, rgba(59,47,44,0.035) 0 2px, transparent 2px 9px)",
-        color: "#3B2F2C",
+        backgroundImage: "repeating-linear-gradient(0deg, rgba(168,50,90,0.04) 0 2px, transparent 2px 9px)",
+        color: "#3F2A33",
         fontSize: 34,
         gap: 36,
       }}
@@ -45,7 +45,7 @@ export default async function OpenGraphImage() {
           width: 460,
           height: 460,
           borderRadius: 9999,
-          background: "#F6D4D8",
+          background: "#FDD3DF",
         }}
       />
       <div

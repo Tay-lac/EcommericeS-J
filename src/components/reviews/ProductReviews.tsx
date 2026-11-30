@@ -50,7 +50,7 @@ export function ProductReviews({ summary, productId }: { summary: ReviewSummary;
                       <span>{review.author}</span>
                       <time dateTime={review.createdAt}>{dateFormat.format(new Date(review.createdAt))}</time>
                       {review.verifiedBuyer && (
-                        <span className="inline-flex items-center gap-1 text-fern-700">
+                        <span className="inline-flex items-center gap-1 text-berry-700">
                           <BadgeCheck aria-hidden className="size-4" /> Verified buyer
                         </span>
                       )}
