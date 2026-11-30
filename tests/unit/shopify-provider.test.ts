@@ -49,6 +49,12 @@ describe("Shopify provider: catalog", () => {
     expect(calls.map((c) => c.variables.after)).toEqual([null, "cursor-1"]);
   });
 
+  it("decodes emoji handles from the URL before asking Shopify", async () => {
+    const { shopifyFetch, calls } = fakeShopify(() => ({ product: null }));
+    await createShopifyProvider({ shopifyFetch }).getProduct("%F0%9F%92%9C-kuromi-shelf");
+    expect(calls[0]?.variables).toEqual({ handle: "\u{1F49C}-kuromi-shelf" });
+  });
+
   it("returns undefined for an excluded product page", async () => {
     const { shopifyFetch } = fakeShopify(() => ({ product: products[1] }));
     expect(await createShopifyProvider({ shopifyFetch }).getProduct("nm-sign")).toBeUndefined();
@@ -149,6 +155,20 @@ describe("Shopify client", () => {
     expect(error).toBeInstanceOf(ShopifyError);
     expect((error as Error).message).toContain("SHOPIFY_STOREFRONT_PRIVATE_TOKEN");
     expect((error as Error).message).not.toContain("shpat_test_token");
+  });
+
+  it("carries on without metafields when the storefront can't read them", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetchImpl = vi.fn(async () =>
+      Response.json({
+        data: { product: { title: "Shelf", subtitle: null } },
+        errors: [{ message: "Access denied for metafield field.", extensions: { code: "ACCESS_DENIED" } }],
+      }),
+    );
+    expect(await createShopifyFetch(config, fetchImpl as never)("{ x }")).toEqual({
+      product: { title: "Shelf", subtitle: null },
+    });
+    warn.mockRestore();
   });
 
   it("surfaces GraphQL errors", async () => {
