@@ -47,6 +47,16 @@ const schema = z
       .default("2026-10"),
     /** Signs Shopify's "product updated" webhooks so only Shopify can refresh our cache. */
     SHOPIFY_WEBHOOK_SECRET: optional(z.string().min(10)),
+    /** Resend API key for emailing form submissions. Secret: set it in Vercel only. */
+    RESEND_API_KEY: optional(z.string().trim().startsWith("re_", "Resend keys start with re_")),
+    /** The inbox that receives custom order and contact form emails. */
+    FORMS_TO_EMAIL: optional(z.email()),
+    /**
+     * Who the emails come from. Resend's shared test sender works with no
+     * setup, but only delivers to the email you signed up to Resend with.
+     * After verifying your own domain in Resend, use e.g. "S&J Maker Co. <hello@sjmakerco.com>".
+     */
+    FORMS_FROM_EMAIL: z.string().trim().min(3).default("S&J Maker Co. website <onboarding@resend.dev>"),
   })
   .superRefine((env, ctx) => {
     if (env.COMMERCE_PROVIDER !== "shopify") return;
