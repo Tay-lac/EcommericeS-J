@@ -34,6 +34,13 @@ export class ShopifyError extends Error {
 
 const TIMEOUT_MS = 10_000;
 
+const warned = new Set<string>();
+function warnOnce(message: string) {
+  if (warned.has(message)) return;
+  warned.add(message);
+  console.warn(message);
+}
+
 export function createShopifyFetch(config: ShopifyConfig, fetchImpl: typeof fetch = fetch): ShopifyFetch {
   const endpoint = `https://${config.storeDomain}/api/${config.apiVersion}/graphql.json`;
 
@@ -69,8 +76,21 @@ export function createShopifyFetch(config: ShopifyConfig, fetchImpl: typeof fetc
       throw new ShopifyError(`Shopify responded ${response.status} ${response.statusText}.${hint}`);
     }
 
-    const body = (await response.json()) as { data?: T; errors?: { message: string }[] };
+    const body = (await response.json()) as {
+      data?: T;
+      errors?: { message: string; extensions?: { code?: string } }[];
+    };
     if (body.errors?.length) {
+      // A storefront without metafield access answers with ACCESS_DENIED for those fields
+      // but still sends everything else. Those fields are optional extras, so carry on without them.
+      const onlyAccessDenied = body.errors.every((e) => e.extensions?.code === "ACCESS_DENIED");
+      if (body.data && onlyAccessDenied) {
+        warnOnce(
+          "Shopify denied access to some optional fields (usually metafields). " +
+            "Turn on metafield access for the Headless storefront to use subtitles, highlights and personalization metafields.",
+        );
+        return body.data;
+      }
       throw new ShopifyError(`Shopify GraphQL error: ${body.errors.map((e) => e.message).join("; ")}`);
     }
     if (!body.data) throw new ShopifyError("Shopify returned no data.");

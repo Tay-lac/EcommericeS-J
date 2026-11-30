@@ -14,8 +14,11 @@ export const catalogConfig = {
   excludedCollections: ["cnc-metal"],
   /** Products with any of these tags never appear either (case-insensitive). */
   excludedTags: ["cnc", "cnc-metal", "metal-sign", "hide-from-website"],
-  /** Titles Shopify gives half-finished products. Hidden until they get a real name. */
-  placeholderTitles: ["untitled", "untitled product"],
+  /**
+   * Shopify names a product created from a photo "Untitled Oct 27 at 6:46 PM".
+   * Products whose title starts with "Untitled" stay hidden until they get a real name.
+   */
+  placeholderTitlePrefix: "untitled",
 
   /**
    * Collections that exist for Shopify's own theme, not for shoppers:

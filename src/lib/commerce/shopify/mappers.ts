@@ -147,7 +147,7 @@ export function parsePersonalization(product: Pick<ShopifyProduct, "handle" | "t
 /** True for products that don't belong on this site (CNC signs, unnamed drafts). */
 export function isExcludedProduct(product: Pick<ShopifyProduct, "title" | "tags" | "collections">): boolean {
   const title = product.title.trim().toLowerCase();
-  if (!title || (catalogConfig.placeholderTitles as readonly string[]).includes(title)) return true;
+  if (!title || new RegExp(`^${catalogConfig.placeholderTitlePrefix}\\b`).test(title)) return true;
 
   const tags = product.tags.map((tag) => tag.toLowerCase());
   if (catalogConfig.excludedTags.some((tag) => tags.includes(tag))) return true;

@@ -99,6 +99,9 @@ describe("isExcludedProduct (keeps CNC signs and drafts off the site)", () => {
 
   it("excludes untitled products", () => {
     expect(isExcludedProduct(shopifyProduct({ title: "Untitled" }))).toBe(true);
+    // The live store's draft is named like this.
+    expect(isExcludedProduct(shopifyProduct({ title: "Untitled Oct 27 at 6:46 PM" }))).toBe(true);
+    expect(isExcludedProduct(shopifyProduct({ title: "Untitledness Shelf" }))).toBe(false);
     expect(isExcludedProduct(shopifyProduct({ title: "  " }))).toBe(true);
   });
 

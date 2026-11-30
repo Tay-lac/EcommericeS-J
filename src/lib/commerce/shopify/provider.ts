@@ -57,6 +57,18 @@ function cartErrorFrom(payload: CartMutationPayload): CartError {
   return new CartError("We couldn't update your cart. Please try again.");
 }
 
+/**
+ * Some live handles contain emoji (e.g. "💜-kuromi-..."). If a route hands us the
+ * URL-encoded form ("%F0%9F%92%9C-..."), turn it back into what Shopify stored.
+ */
+function decodeHandle(handle: string) {
+  try {
+    return decodeURIComponent(handle);
+  } catch {
+    return handle;
+  }
+}
+
 /** Real Shopify cart IDs look like gid://shopify/Cart/abc?key=xyz. Anything else is a leftover mock cart. */
 const isShopifyCartId = (id: string) => id.startsWith("gid://shopify/Cart/");
 
@@ -116,6 +128,7 @@ export function createShopifyProvider({ shopifyFetch, getBuyerIp }: Dependencies
     getCollections: loadCollections,
 
     async getCollection(handle) {
+      handle = decodeHandle(handle);
       if (isHiddenCollection(handle)) return undefined;
       const data = await shopifyFetch<{ collection: ShopifyCollection | null }>(COLLECTION_QUERY, { handle });
       return data.collection ? toCollection(data.collection) : undefined;
@@ -126,7 +139,9 @@ export function createShopifyProvider({ shopifyFetch, getBuyerIp }: Dependencies
     },
 
     async getProduct(handle) {
-      const data = await shopifyFetch<{ product: ShopifyProduct | null }>(PRODUCT_QUERY, { handle });
+      const data = await shopifyFetch<{ product: ShopifyProduct | null }>(PRODUCT_QUERY, {
+        handle: decodeHandle(handle),
+      });
       if (!data.product || isExcludedProduct(data.product)) return undefined;
       return toProductDetails(data.product);
     },
@@ -137,7 +152,7 @@ export function createShopifyProvider({ shopifyFetch, getBuyerIp }: Dependencies
 
     async getRelatedProducts(handle, limit = 4) {
       const catalog = await loadCatalog();
-      return relatedProducts(catalog, handle, catalog, limit);
+      return relatedProducts(catalog, decodeHandle(handle), catalog, limit);
     },
 
     /* ---- Cart: one Shopify call each, never cached ---- */
