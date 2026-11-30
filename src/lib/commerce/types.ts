@@ -117,6 +117,51 @@ export type Testimonial = {
   placeholder?: boolean;
 };
 
+/** A key/value pair on a cart line, e.g. { key: "Name", value: "Ava" }. */
+export type CartAttribute = { key: string; value: string };
+
+/**
+ * One row in the cart. Two lines can share a variant when their
+ * personalization differs: a "Mia" tag and a "Leo" tag are separate lines.
+ */
+export type CartLine = {
+  /** The line's own ID (Shopify's CartLine.id). Used to update or remove it. */
+  id: string;
+  quantity: number;
+  attributes: CartAttribute[];
+  /** quantity × unit price. */
+  cost: Money;
+  merchandise: {
+    /** The variant ID. */
+    id: string;
+    /** Variant name, e.g. "Pink". */
+    title: string;
+    color?: ColorOption;
+    price: Money;
+    product: Pick<Product, "handle" | "title" | "featuredImage">;
+  };
+};
+
+export type Cart = {
+  /** Kept in a cookie so the cart survives page loads (Shopify's Cart.id). */
+  id: string;
+  lines: CartLine[];
+  totalQuantity: number;
+  /** Before shipping, tax and discount codes, which Shopify adds at checkout. */
+  subtotal: Money;
+  /** Shopify's hosted checkout page. Undefined while we run on mock data. */
+  checkoutUrl?: string;
+};
+
+/** What "Add to cart" sends. Same shape as Shopify's CartLineInput. */
+export type CartLineInput = {
+  merchandiseId: string;
+  quantity: number;
+  attributes: CartAttribute[];
+};
+
+export type CartLineUpdate = { id: string; quantity: number };
+
 /** Everything a storefront provider (mock or Shopify) must implement. */
 export interface CommerceProvider {
   getFeaturedCollections(): Promise<Collection[]>;
@@ -127,4 +172,16 @@ export interface CommerceProvider {
   getProduct(handle: string): Promise<ProductDetails | undefined>;
   getProductHandles(): Promise<string[]>;
   getRelatedProducts(handle: string, limit?: number): Promise<Product[]>;
+
+  /*
+   * Cart. Mirrors Shopify's cart mutations one to one (cartCreate,
+   * cartLinesAdd, cartLinesUpdate, cartLinesRemove), and every call returns
+   * the whole updated cart, just like Shopify does.
+   */
+  /** Undefined when the ID is unknown or expired; the caller starts a new cart. */
+  getCart(cartId: string): Promise<Cart | undefined>;
+  createCart(lines: CartLineInput[]): Promise<Cart>;
+  addCartLines(cartId: string, lines: CartLineInput[]): Promise<Cart>;
+  updateCartLines(cartId: string, lines: CartLineUpdate[]): Promise<Cart>;
+  removeCartLines(cartId: string, lineIds: string[]): Promise<Cart>;
 }

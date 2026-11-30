@@ -1,15 +1,11 @@
-import type { PersonalizationField } from "@/lib/commerce/types";
+import type { CartLineInput, PersonalizationField } from "@/lib/commerce/types";
 
-/**
- * The exact shape Shopify's `cartLinesAdd` mutation takes. Building it here,
- * in a plain function, means the product form and the Phase 4 cart share one
- * tested piece of logic.
+/*
+ * The product form builds a CartLineInput (the exact shape Shopify's
+ * `cartLinesAdd` mutation takes) with these plain functions, and the cart's
+ * Server Actions check it again with the same rules on the server.
  */
-export type CartLineInput = {
-  merchandiseId: string;
-  quantity: number;
-  attributes: { key: string; value: string }[];
-};
+export type { CartLineInput };
 
 export const MAX_QUANTITY = 20;
 

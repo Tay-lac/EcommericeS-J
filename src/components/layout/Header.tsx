@@ -1,7 +1,8 @@
-import { Search, ShoppingBag } from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 
 import { Logo } from "@/components/brand/Logo";
+import { CartButton } from "@/components/cart/CartButton";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
 
@@ -12,8 +13,8 @@ const iconButton =
   "transition-colors duration-200 ease-settle hover:border-petal-300";
 
 /**
- * Site header. A Server Component: it ships no JavaScript except the small
- * MobileNav island, which needs state to open and close.
+ * Site header. A Server Component: it ships no JavaScript except two small
+ * islands that need state, the mobile menu and the cart button.
  */
 export function Header() {
   return (
@@ -39,13 +40,10 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          {/* Search and cart pages arrive in Phases 3 and 4. */}
           <Link href="/shop" className={iconButton} aria-label="Search products">
             <Search className="size-5" aria-hidden />
           </Link>
-          <Link href="/cart" className={iconButton} aria-label="Cart">
-            <ShoppingBag className="size-5" aria-hidden />
-          </Link>
+          <CartButton className={iconButton} />
           <MobileNav links={siteConfig.mainNav} />
         </div>
       </Container>

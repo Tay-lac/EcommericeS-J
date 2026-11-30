@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { CartProvider } from "@/components/cart/CartProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { siteConfig } from "@/config/site";
+import { getCart } from "@/lib/cart/get-cart";
 import { env } from "@/lib/env";
 
 import "@/styles/globals.css";
@@ -45,6 +48,8 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Not awaited on purpose: see CartProvider. The page shell doesn't wait for the cart.
+  const cartPromise = getCart();
   return (
     <html lang="en" className={`${bricolage.variable} ${figtree.variable}`}>
       <body className="flex min-h-dvh flex-col">
@@ -54,11 +59,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <CartProvider cartPromise={cartPromise}>
+          <Header />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );
