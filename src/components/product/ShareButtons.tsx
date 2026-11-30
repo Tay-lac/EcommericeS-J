@@ -65,7 +65,7 @@ export function ShareButtons({ url, title, image }: { url: string; title: string
       )}
       <button type="button" className={cn(pill)} onClick={copyLink}>
         {copied ? (
-          <Check aria-hidden className="size-4 text-fern-700" />
+          <Check aria-hidden className="size-4 text-berry-700" />
         ) : (
           <Link2 aria-hidden className="size-4" />
         )}

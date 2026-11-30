@@ -76,7 +76,7 @@ export function FormSuccess({ title, children }: { title: string; children: Reac
   useEffect(() => ref.current?.focus(), []);
   return (
     <div className="rounded-panel border border-line bg-sage-50 p-8 text-center sm:p-10">
-      <CircleCheck aria-hidden className="mx-auto size-10 text-fern-700" />
+      <CircleCheck aria-hidden className="mx-auto size-10 text-berry-700" />
       <h2 ref={ref} tabIndex={-1} className="mt-4 text-2xl">
         {title}
       </h2>

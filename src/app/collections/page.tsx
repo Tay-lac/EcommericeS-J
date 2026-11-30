@@ -57,7 +57,7 @@ export default async function CollectionsPage() {
                   </div>
                   <ArrowRight
                     aria-hidden
-                    className="size-5 flex-none text-fern-700 transition-transform duration-200 ease-settle group-hover:translate-x-1"
+                    className="size-5 flex-none text-berry-700 transition-transform duration-200 ease-settle group-hover:translate-x-1"
                   />
                 </div>
               </Link>

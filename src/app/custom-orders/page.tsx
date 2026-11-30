@@ -36,14 +36,14 @@ export default function CustomOrdersPage() {
         </section>
 
         <aside className="grid gap-6 lg:sticky lg:top-6" aria-label="How custom orders work">
-          <div className="rounded-card bg-sage-100 p-6">
+          <div className="rounded-card bg-petal-50 p-6">
             <h2 className="text-xl">How it works</h2>
             <ol className="mt-4 grid gap-4">
               {customOrderSteps.map((step, index) => (
                 <li key={step.title} className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
                   <span
                     aria-hidden
-                    className="row-span-2 font-display text-2xl leading-none font-extrabold text-fern-700"
+                    className="row-span-2 font-display text-2xl leading-none font-extrabold text-berry-700"
                   >
                     {index + 1}
                   </span>
@@ -71,14 +71,14 @@ export default function CustomOrdersPage() {
 
           <ul className="grid gap-3 text-sm">
             <li className="flex gap-2.5">
-              <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-fern-700" />
+              <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-berry-700" />
               <span>
                 Most orders take {siteConfig.processingTime} to print. Tell us your date and we&apos;ll say
                 honestly if we can make it.
               </span>
             </li>
             <li className="flex gap-2.5">
-              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-fern-700" />
+              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-berry-700" />
               <span>Free pickup in Las Cruces, or we ship it to you.</span>
             </li>
           </ul>

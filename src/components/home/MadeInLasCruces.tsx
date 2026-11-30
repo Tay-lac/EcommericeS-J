@@ -1,3 +1,4 @@
+import { Sparkle } from "@/components/brand/Sparkle";
 import { SocialLinks } from "@/components/brand/SocialLinks";
 import { Container } from "@/components/ui/Container";
 
@@ -7,7 +8,8 @@ export function MadeInLasCruces() {
     <section aria-labelledby="story-heading" className="py-16">
       <Container className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-end">
         <div>
-          <p className="text-sm font-semibold tracking-[0.08em] text-petal-700 uppercase">
+          <p className="flex items-center gap-1.5 text-sm font-semibold tracking-[0.08em] text-petal-700 uppercase">
+            <Sparkle className="size-3.5" />
             Made in Las Cruces
           </p>
           <h2 id="story-heading" className="mt-2 text-section">

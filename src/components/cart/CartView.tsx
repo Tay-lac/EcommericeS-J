@@ -125,7 +125,7 @@ export function CartView({ layout, onNavigate }: CartViewProps) {
         </div>
       </dl>
       <p className="flex gap-2 rounded-media bg-sage-50 px-3 py-2.5 text-sm">
-        <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-fern-700" />
+        <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-berry-700" />
         <span>
           Free local pickup in {siteConfig.location.split(",")[0]}. Choose it at checkout, where you can also
           enter a discount code.

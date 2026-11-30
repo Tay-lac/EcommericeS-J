@@ -12,8 +12,8 @@ const base =
   "disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  // Sage does the work: every main action is fern green.
-  primary: "border-transparent bg-fern-700 text-on-fern hover:bg-fern-900",
+  // Rose does the work: every main action is berry pink.
+  primary: "border-transparent bg-berry-700 text-on-berry hover:bg-berry-900",
   ghost: "border-cocoa-900 bg-transparent text-cocoa-900 hover:bg-petal-50",
 };
 

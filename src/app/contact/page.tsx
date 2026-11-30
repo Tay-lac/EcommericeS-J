@@ -40,9 +40,9 @@ export default function ContactPage() {
             <SocialLinks className="mt-4" />
           </div>
 
-          <div className="rounded-card bg-sage-100 p-6">
+          <div className="rounded-card bg-petal-50 p-6">
             <h2 className="flex items-center gap-2 text-lg">
-              <MapPin aria-hidden className="size-5 text-fern-700" />
+              <MapPin aria-hidden className="size-5 text-berry-700" />
               Local pickup
             </h2>
             <p className="mt-2 text-sm">
@@ -52,7 +52,7 @@ export default function ContactPage() {
           </div>
 
           <p className="flex gap-2.5 text-sm">
-            <CircleHelp aria-hidden className="mt-0.5 size-4 shrink-0 text-fern-700" />
+            <CircleHelp aria-hidden className="mt-0.5 size-4 shrink-0 text-berry-700" />
             <span>
               Looking for a quick answer? Try the{" "}
               <Link href="/faq" className="font-semibold text-petal-700 underline underline-offset-2">
