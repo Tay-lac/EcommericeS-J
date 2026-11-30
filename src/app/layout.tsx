@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 
@@ -68,6 +70,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <CartDrawer />
         </CartProvider>
+        {/*
+          Privacy-friendly visitor counts (no cookies, no consent banner needed)
+          and real-visitor page speed. Both only send data on Vercel deploys.
+        */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
