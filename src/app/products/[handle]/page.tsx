@@ -20,6 +20,16 @@ import { getProductReviews } from "@/lib/reviews";
 import { shopifyNumericId } from "@/lib/reviews/judgeme-mappers";
 import { absoluteUrl, breadcrumbJsonLd, productJsonLd } from "@/lib/seo/structured-data";
 
+/**
+ * Many listings warn in capitals, deep in the description, that figures aren't
+ * included. Shoppers need that next to the price, said calmly.
+ */
+function figuresNote(description: string) {
+  return /figur\w*\s+(?:are\s+)?not\s+included|not\s+include\s+(?:the\s+)?figur/i.test(description)
+    ? "Figures not included. You're buying the display piece."
+    : undefined;
+}
+
 /** Every product page is built ahead of time, so it loads as static HTML. */
 export async function generateStaticParams() {
   return handleParams(await getProductHandles());
@@ -98,7 +108,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
           )}
 
           <div className="mt-6">
-            <AddToCartForm variants={product.variants} personalization={product.personalization} />
+            <AddToCartForm
+              variants={product.variants}
+              personalization={product.personalization}
+              featuredImageUrl={product.featuredImage.url}
+              note={figuresNote(product.description)}
+            />
           </div>
 
           <ul className="mt-6 grid gap-3 rounded-card border border-line p-4 text-sm">

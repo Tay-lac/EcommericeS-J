@@ -8,6 +8,7 @@
 import { z } from "zod";
 
 import { catalogConfig } from "@/config/catalog";
+import { displayTitle } from "@/lib/catalog/titles";
 
 import { swatchHex } from "../colors";
 import type {
@@ -179,12 +180,15 @@ export function toProductDetails(product: ShopifyProduct): ProductDetails {
     }
   }
 
+  const name = displayTitle(product.title);
+
   const variants: ProductVariant[] = product.variants.nodes.map((variant) => ({
     id: variant.id,
     title: variant.title === DEFAULT_VARIANT_TITLE ? "" : variant.title,
     color: colorOf(variant.selectedOptions, swatches),
     price: toMoney(variant.price),
     availableForSale: variant.availableForSale,
+    imageUrl: variant.image?.url,
   }));
 
   // Unique colors in the order Shopify lists them.
@@ -192,15 +196,16 @@ export function toProductDetails(product: ShopifyProduct): ProductDetails {
 
   const price = toMoney(product.priceRange.minVariantPrice);
   const compareAt = toMoney(product.compareAtPriceRange.minVariantPrice);
-  const images = product.images.nodes.map((image) => toImage(image, product.title));
-  const featuredImage = toImage(product.featuredImage ?? product.images.nodes[0], product.title);
+  const images = product.images.nodes.map((image) => toImage(image, name.title));
+  const featuredImage = toImage(product.featuredImage ?? product.images.nodes[0], name.title);
   const personalization = parsePersonalization(product);
 
   return {
     id: product.id,
     handle: product.handle,
-    title: product.title.trim(),
-    subtitle: product.subtitle?.value.trim() || undefined,
+    // Short display name; a subtitle set in Shopify wins over the guessed "Fits …" line.
+    title: name.title,
+    subtitle: product.subtitle?.value.trim() || name.subtitle,
     price,
     // Only a real sale: Shopify reports 0.00 when no compare-at price is set.
     compareAtPrice: Number(compareAt.amount) > Number(price.amount) ? compareAt : undefined,
@@ -259,10 +264,10 @@ export function toCart(cart: ShopifyCart): Cart {
             price: toMoney(merchandise.price),
             product: {
               handle: merchandise.product.handle,
-              title: merchandise.product.title,
+              title: displayTitle(merchandise.product.title).title,
               featuredImage: toImage(
                 merchandise.image ?? merchandise.product.featuredImage,
-                merchandise.product.title,
+                displayTitle(merchandise.product.title).title,
               ),
             },
           },

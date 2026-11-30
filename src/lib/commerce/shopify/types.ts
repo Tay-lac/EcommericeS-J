@@ -37,6 +37,7 @@ export type ShopifyProduct = {
       availableForSale: boolean;
       price: ShopifyMoney;
       selectedOptions: { name: string; value: string }[];
+      image?: { url: string } | null;
     }[];
   };
   collections: { nodes: { handle: string }[] };

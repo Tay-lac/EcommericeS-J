@@ -13,7 +13,20 @@ import { cn, formatMoney } from "@/lib/utils";
 type AddToCartFormProps = {
   variants: ProductVariant[];
   personalization: PersonalizationField[];
+  /** The main photo. If a variant is linked to it, that color starts selected. */
+  featuredImageUrl?: string;
+  /** A short line under the price, e.g. "Figures not included". */
+  note?: string;
 };
+
+/** Start on the color in the main photo; otherwise the first one we can make. */
+function initialVariant(variants: ProductVariant[], featuredImageUrl?: string) {
+  const base = (url?: string) => url?.split("?")[0];
+  const pictured = variants.find(
+    (v) => v.availableForSale && v.imageUrl && base(v.imageUrl) === base(featuredImageUrl),
+  );
+  return pictured ?? variants.find((v) => v.availableForSale) ?? variants[0];
+}
 
 /**
  * Color, personalization, quantity and the add-to-cart button.
@@ -22,12 +35,15 @@ type AddToCartFormProps = {
  * arrow-key navigation, form semantics and screen reader support for free;
  * a row of clickable <div>s would need all of that rebuilt by hand.
  */
-export function AddToCartForm({ variants, personalization }: AddToCartFormProps) {
+export function AddToCartForm({ variants, personalization, featuredImageUrl, note }: AddToCartFormProps) {
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const [variantId, setVariantId] = useState(
-    () => (variants.find((v) => v.availableForSale) ?? variants[0])?.id ?? "",
-  );
+  const [variantId, setVariantId] = useState(() => initialVariant(variants, featuredImageUrl)?.id ?? "");
+  // Colors we can make come first, so a shopper doesn't scan past crossed-out swatches.
+  const swatchOrder = [
+    ...variants.filter((v) => v.availableForSale),
+    ...variants.filter((v) => !v.availableForSale),
+  ];
   const [values, setValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [quantity, setQuantity] = useState(1);
@@ -78,9 +94,12 @@ export function AddToCartForm({ variants, personalization }: AddToCartFormProps)
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="grid gap-6">
       {variant && (
-        <p className="font-display text-3xl leading-none font-bold tabular-nums">
-          {formatMoney(variant.price)}
-        </p>
+        <div>
+          <p className="font-display text-3xl leading-none font-bold tabular-nums">
+            {formatMoney(variant.price)}
+          </p>
+          {note && <p className="mt-2 text-sm text-cocoa-600">{note}</p>}
+        </div>
       )}
 
       {hasColors && (
@@ -92,7 +111,7 @@ export function AddToCartForm({ variants, personalization }: AddToCartFormProps)
             )}
           </legend>
           <div className="flex flex-wrap gap-2.5">
-            {variants.map((v) =>
+            {swatchOrder.map((v) =>
               v.color ? (
                 <label key={v.id} className="relative cursor-pointer">
                   <input

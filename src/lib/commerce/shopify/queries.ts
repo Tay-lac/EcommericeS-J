@@ -67,6 +67,9 @@ const PRODUCT = /* GraphQL */ `
           name
           value
         }
+        image {
+          url
+        }
       }
     }
     collections(first: 20) {
