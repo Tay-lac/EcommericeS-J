@@ -9,13 +9,13 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site";
+import { handleParams } from "@/lib/catalog/static-params";
 import { getCollection, getProduct, getProductHandles, getRelatedProducts } from "@/lib/commerce";
 import type { ProductDetails } from "@/lib/commerce/types";
 
 /** Every product page is built ahead of time, so it loads as static HTML. */
 export async function generateStaticParams() {
-  const handles = await getProductHandles();
-  return handles.map((handle) => ({ handle }));
+  return handleParams(await getProductHandles());
 }
 
 export async function generateMetadata({ params }: PageProps<"/products/[handle]">): Promise<Metadata> {

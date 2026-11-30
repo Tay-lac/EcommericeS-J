@@ -110,6 +110,11 @@ export default async function AboutPage() {
       </Section>
 
       <Section id="what-we-make" title="What we make" action={{ label: "Shop everything", href: "/shop" }}>
+        {collections.length === 0 && (
+          <p className="text-cocoa-600">
+            Mini furniture, display stands, bag tags, cake toppers and pretend-play sets.
+          </p>
+        )}
         <ul className="flex flex-wrap gap-2.5">
           {collections.map((collection) => (
             <li key={collection.handle}>
