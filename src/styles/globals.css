@@ -85,6 +85,16 @@
   --ease-print: cubic-bezier(0.65, 0, 0.35, 1); /* the hero "print-in" reveal */
   --animate-print-in: print-in 2.4s var(--ease-print) 0.2s both;
   --animate-nozzle: nozzle 2.4s var(--ease-print) 0.2s both;
+  --animate-fade-in: fade-in 300ms var(--ease-settle) both; /* gallery photo swap */
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 
   @keyframes print-in {
     from {
@@ -138,6 +148,9 @@
     --color-on-fern: #1f1a19;
     --color-logo-sage: #a9c49b;
     --color-layer: rgb(255 240 230 / 0.08);
+    --color-danger: #f0947f;
+    --color-success: #8fc79c;
+    --color-warning: #e3b55e;
   }
 }
 

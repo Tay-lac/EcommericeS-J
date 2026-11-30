@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder art: number 1 cake topper">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="800" height="1000" fill="#f6ebc4"/>
+<svg x="120.0" y="150.0" width="560.0" height="700.0" viewBox="0 0 120 100"><rect x="50" y="70" width="4" height="26" rx="2" fill="#fffdf9"/><rect x="66" y="70" width="4" height="26" rx="2" fill="#fffdf9"/><text x="60" y="74" text-anchor="middle" font-family="Bricolage Grotesque, ui-sans-serif, sans-serif" font-weight="800" font-size="84" fill="#fffdf9">1</text><rect x="30" y="6" width="60" height="70" fill="url(#l)"/></svg>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder art: mini side table">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="800" height="1000" fill="#f9dfe4"/>
+<svg x="120.0" y="150.0" width="560.0" height="700.0" viewBox="0 0 120 100"><ellipse cx="60" cy="34" rx="34" ry="9" fill="#fffdf9"/><rect x="54" y="38" width="12" height="40" rx="4" fill="#fffdf9"/><ellipse cx="60" cy="82" rx="22" ry="6" fill="#fffdf9"/><rect x="24" y="24" width="72" height="66" fill="url(#l)"/></svg>
+</svg>
