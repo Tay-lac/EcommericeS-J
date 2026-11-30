@@ -1,9 +1,9 @@
 /**
  * Our own commerce types. Components only ever see these shapes.
  *
- * Shopify's GraphQL responses are deeply nested (edges, node, priceV2...).
- * In Phase 5 a Shopify provider will map them into these flat types, so no
- * component has to change when real data arrives. A future client on another
+ * Shopify's GraphQL responses are deeply nested (nodes, priceRange...).
+ * The Shopify provider (lib/commerce/shopify/mappers.ts) maps them into these
+ * flat types, so components work the same on real or placeholder data. A future client on another
  * platform just needs a new provider.
  */
 
