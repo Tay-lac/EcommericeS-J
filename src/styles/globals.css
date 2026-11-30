@@ -189,3 +189,19 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Review star picker (components/reviews/ReviewForm.tsx). Labels are in DOM
+ * order 5→1 and displayed 1→5, so "this star and all lower ones" is
+ * "this label and the labels after it" (the ~ selector).
+ */
+.star-picker svg {
+  color: var(--color-petal-300);
+}
+.star-picker:not(:hover) label:has(input:checked) svg,
+.star-picker:not(:hover) label:has(input:checked) ~ label svg,
+.star-picker label:hover svg,
+.star-picker label:hover ~ label svg {
+  color: var(--color-petal-700);
+  fill: currentColor;
+}

@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { AddToCartForm } from "@/components/product/AddToCartForm";
 import { ProductGallery } from "@/components/product/ProductGallery";
+import { ProductReviews } from "@/components/reviews/ProductReviews";
+import { Stars } from "@/components/reviews/Stars";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
@@ -13,6 +15,8 @@ import { siteConfig } from "@/config/site";
 import { handleParams } from "@/lib/catalog/static-params";
 import { getCollection, getProduct, getProductHandles, getRelatedProducts } from "@/lib/commerce";
 import { env } from "@/lib/env";
+import { getProductReviews } from "@/lib/reviews";
+import { shopifyNumericId } from "@/lib/reviews/judgeme-mappers";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/structured-data";
 
 /** Every product page is built ahead of time, so it loads as static HTML. */
@@ -42,9 +46,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
   const product = await getProduct(handle);
   if (!product) notFound();
 
-  const [collection, related] = await Promise.all([
+  const [collection, related, reviews] = await Promise.all([
     product.collectionHandles[0] ? getCollection(product.collectionHandles[0]) : undefined,
     getRelatedProducts(product.handle, 4),
+    // Undefined until Judge.me is connected; then the reviews section appears.
+    getProductReviews(product.handle),
   ]);
 
   const crumbs: Crumb[] = [
@@ -59,7 +65,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
     <>
       {/* Structured data lets Google show price, stock and the breadcrumb trail in search results. */}
       <JsonLd
-        data={[productJsonLd(env.SITE_URL, siteConfig.name, product), breadcrumbJsonLd(env.SITE_URL, crumbs)]}
+        data={[
+          productJsonLd(env.SITE_URL, siteConfig.name, product, reviews),
+          breadcrumbJsonLd(env.SITE_URL, crumbs),
+        ]}
       />
       <Container className="pt-6 pb-4 sm:pt-8">
         <Breadcrumbs items={crumbs} />
@@ -73,6 +82,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
         <div className="min-w-0">
           <h1 className="text-[clamp(2rem,1.5rem+2vw,2.9rem)] leading-[1.05]">{product.title}</h1>
           {product.subtitle && <p className="mt-2 text-lg text-cocoa-600">{product.subtitle}</p>}
+          {reviews && reviews.count > 0 && (
+            <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-sm hover:underline">
+              <Stars rating={reviews.average} />
+              <span>
+                {reviews.average.toFixed(1)} ({reviews.count} {reviews.count === 1 ? "review" : "reviews"})
+              </span>
+            </a>
+          )}
           {product.personalizable && (
             <p className="mt-3 inline-block rounded-full bg-petal-100 px-3 py-0.5 text-xs font-semibold">
               Personalized for you
@@ -144,6 +161,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
           </div>
         </div>
       </Container>
+
+      {reviews && <ProductReviews summary={reviews} productId={shopifyNumericId(product.id)} />}
 
       {related.length > 0 && (
         <Section id="related" title="You might also like" className="border-t border-line pt-14">

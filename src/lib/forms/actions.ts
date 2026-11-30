@@ -1,6 +1,8 @@
 "use server";
 
-import { contactSchema, customOrderSchema } from "./schemas";
+import { createReview } from "@/lib/reviews";
+
+import { contactSchema, customOrderSchema, reviewSchema } from "./schemas";
 import { deliverSubmission } from "./deliver";
 import { formValues, toFieldErrors, type FormState } from "./form-state";
 
@@ -83,6 +85,36 @@ export async function submitContact(_previous: FormState, formData: FormData): P
     return {
       status: "error",
       message: "Something went wrong on our end and your message wasn't sent. Please try again in a minute.",
+      values,
+    };
+  }
+}
+
+const REVIEW_FIELDS = ["productId", "name", "email", "rating", "title", "body"] as const;
+
+export async function submitReview(_previous: FormState, formData: FormData): Promise<FormState> {
+  const values = formValues(formData, REVIEW_FIELDS);
+  if (formData.get(HONEYPOT)) return { status: "success" };
+
+  const parsed = reviewSchema.safeParse(values);
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: "A few details need another look.",
+      fieldErrors: toFieldErrors(parsed.error),
+      values,
+    };
+  }
+
+  try {
+    const { productId, ...review } = parsed.data;
+    await createReview({ shopifyProductId: productId, ...review });
+    return { status: "success" };
+  } catch (error) {
+    console.error(error);
+    return {
+      status: "error",
+      message: "Something went wrong on our end and your review wasn't sent. Please try again in a minute.",
       values,
     };
   }

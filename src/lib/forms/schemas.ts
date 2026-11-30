@@ -110,3 +110,22 @@ export const contactSchema = z.object({
 
 export type CustomOrderRequest = z.infer<ReturnType<typeof customOrderSchema>>;
 export type ContactMessage = z.infer<typeof contactSchema>;
+
+export const reviewSchema = z.object({
+  productId: z.string().regex(/^\d+$/, "This product can't take reviews right now."),
+  name,
+  email,
+  rating: z.coerce
+    .number("Please choose a star rating.")
+    .int("Please choose a star rating.")
+    .min(1, "Please choose a star rating.")
+    .max(5, "Please choose a star rating."),
+  title: optional(z.string().trim().max(100, "Please keep the title under 100 characters.")),
+  body: z
+    .string()
+    .trim()
+    .min(10, "Please write a few words (at least 10 characters).")
+    .max(2000, "Please keep your review under 2,000 characters."),
+});
+
+export type ReviewInput = z.infer<typeof reviewSchema>;

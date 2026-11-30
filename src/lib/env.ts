@@ -49,6 +49,8 @@ const schema = z
     SHOPIFY_WEBHOOK_SECRET: optional(z.string().min(10)),
     /** Resend API key for emailing form submissions. Secret: set it in Vercel only. */
     RESEND_API_KEY: optional(z.string().trim().startsWith("re_", "Resend keys start with re_")),
+    /** Judge.me private API token (Judge.me admin > Settings > Integrations > View API token). Secret. */
+    JUDGEME_PRIVATE_TOKEN: optional(z.string().trim().min(10)),
     /** The inbox that receives custom order and contact form emails. */
     FORMS_TO_EMAIL: optional(z.email()),
     /**
