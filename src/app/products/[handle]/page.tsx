@@ -5,13 +5,15 @@ import { notFound } from "next/navigation";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { AddToCartForm } from "@/components/product/AddToCartForm";
 import { ProductGallery } from "@/components/product/ProductGallery";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site";
 import { handleParams } from "@/lib/catalog/static-params";
 import { getCollection, getProduct, getProductHandles, getRelatedProducts } from "@/lib/commerce";
-import type { ProductDetails } from "@/lib/commerce/types";
+import { env } from "@/lib/env";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/structured-data";
 
 /** Every product page is built ahead of time, so it loads as static HTML. */
 export async function generateStaticParams() {
@@ -31,35 +33,8 @@ export async function generateMetadata({ params }: PageProps<"/products/[handle]
       description,
       images: [{ url: product.featuredImage.url, alt: product.featuredImage.altText }],
     },
+    twitter: { card: "summary_large_image" },
   };
-}
-
-/**
- * Structured data lets Google show price and stock in search results.
- * `<` is escaped so text from Shopify can never close the <script> tag early.
- */
-function ProductJsonLd({ product }: { product: ProductDetails }) {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.title,
-    description: product.description,
-    image: product.images.map((image) => image.url),
-    brand: { "@type": "Brand", name: siteConfig.name },
-    offers: {
-      "@type": "Offer",
-      price: product.price.amount,
-      priceCurrency: product.price.currencyCode,
-      availability: product.availableForSale ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
-      url: `/products/${product.handle}`,
-    },
-  };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-    />
-  );
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[handle]">) {
@@ -72,19 +47,22 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
     getRelatedProducts(product.handle, 4),
   ]);
 
+  const crumbs: Crumb[] = [
+    { label: "Home", href: "/" },
+    collection
+      ? { label: collection.title, href: `/collections/${collection.handle}` }
+      : { label: "Shop", href: "/shop" },
+    { label: product.title },
+  ];
+
   return (
     <>
-      <ProductJsonLd product={product} />
+      {/* Structured data lets Google show price, stock and the breadcrumb trail in search results. */}
+      <JsonLd
+        data={[productJsonLd(env.SITE_URL, siteConfig.name, product), breadcrumbJsonLd(env.SITE_URL, crumbs)]}
+      />
       <Container className="pt-6 pb-4 sm:pt-8">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            collection
-              ? { label: collection.title, href: `/collections/${collection.handle}` }
-              : { label: "Shop", href: "/shop" },
-            { label: product.title },
-          ]}
-        />
+        <Breadcrumbs items={crumbs} />
       </Container>
 
       <Container className="grid gap-8 pb-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">

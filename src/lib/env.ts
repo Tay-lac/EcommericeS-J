@@ -24,7 +24,15 @@ const optional = <T extends z.ZodType>(schema: T) =>
 
 const schema = z
   .object({
-    NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
+    /**
+     * The site's public address, used for canonical links, the sitemap and
+     * share previews. Optional on Vercel: see SITE_URL below.
+     */
+    NEXT_PUBLIC_SITE_URL: optional(z.url()),
+    /** Set by Vercel: "production", "preview" or "development". Unset locally. */
+    VERCEL_ENV: optional(z.enum(["production", "preview", "development"])),
+    /** Set by Vercel: the production domain, e.g. "sjmakerco.com" (no https://). */
+    VERCEL_PROJECT_PRODUCTION_URL: optional(z.string()),
     /**
      * "mock" or "shopify". Leave it unset and the site picks for you: Shopify
      * when both Shopify variables are present, otherwise the placeholder
@@ -52,8 +60,21 @@ const schema = z
       }
     }
   })
-  .transform(({ COMMERCE_PROVIDER, ...env }) => ({
+  .transform(({ COMMERCE_PROVIDER, NEXT_PUBLIC_SITE_URL, ...env }) => ({
     ...env,
+    /**
+     * Where the site lives, without a trailing slash. An explicit
+     * NEXT_PUBLIC_SITE_URL wins; otherwise Vercel tells us the production
+     * domain, so search engines always get real links, never "localhost".
+     */
+    SITE_URL: (
+      NEXT_PUBLIC_SITE_URL ??
+      (env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000")
+    ).replace(/\/+$/, ""),
+    /** Only the real production site should be indexed, never preview deploys. */
+    IS_PRODUCTION_SITE: env.VERCEL_ENV === "production",
     COMMERCE_PROVIDER:
       COMMERCE_PROVIDER ??
       (env.SHOPIFY_STORE_DOMAIN && env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN ? "shopify" : "mock"),

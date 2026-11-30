@@ -27,7 +27,7 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
+  metadataBase: new URL(env.SITE_URL),
   title: {
     default: `${siteConfig.name} | 3D printed mini furniture and display stands`,
     template: `%s | ${siteConfig.name}`,
@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "en_US",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
