@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { AddToCartForm } from "@/components/product/AddToCartForm";
 import { ProductGallery } from "@/components/product/ProductGallery";
+import { ShareButtons } from "@/components/product/ShareButtons";
 import { ProductReviews } from "@/components/reviews/ProductReviews";
 import { Stars } from "@/components/reviews/Stars";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -17,7 +18,7 @@ import { getCollection, getProduct, getProductHandles, getRelatedProducts } from
 import { env } from "@/lib/env";
 import { getProductReviews } from "@/lib/reviews";
 import { shopifyNumericId } from "@/lib/reviews/judgeme-mappers";
-import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/structured-data";
+import { absoluteUrl, breadcrumbJsonLd, productJsonLd } from "@/lib/seo/structured-data";
 
 /** Every product page is built ahead of time, so it loads as static HTML. */
 export async function generateStaticParams() {
@@ -158,6 +159,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
                 130°F.
               </p>
             </details>
+          </div>
+
+          <div className="mt-6">
+            <ShareButtons
+              url={absoluteUrl(env.SITE_URL, `/products/${product.handle}`)}
+              title={`${product.title} from ${siteConfig.name}`}
+              image={absoluteUrl(env.SITE_URL, product.featuredImage.url)}
+            />
           </div>
         </div>
       </Container>
