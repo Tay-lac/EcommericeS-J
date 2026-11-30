@@ -1,0 +1,191 @@
+/**
+ * PLACEHOLDER CATALOG. Titles, prices and images are stand-ins until the real
+ * products come from Shopify in Phase 5. Color names match the store's
+ * existing Shopify variant names (Pink, Purple, Yellow...).
+ */
+import type { Collection, ColorOption, Image, Money, Product } from "../types";
+
+const usd = (amount: string): Money => ({ amount, currencyCode: "USD" });
+
+const productImage = (handle: string, altText: string): Image => ({
+  url: `/images/placeholders/products/${handle}.svg`,
+  altText,
+  width: 800,
+  height: 1000,
+});
+
+const collectionImage = (handle: string, altText: string): Image => ({
+  url: `/images/placeholders/collections/${handle}.svg`,
+  altText,
+  width: 400,
+  height: 400,
+});
+
+const COLORS = {
+  green: { name: "Green", hex: "#b9cfad" },
+  pink: { name: "Pink", hex: "#f4c6cf" },
+  yellow: { name: "Yellow", hex: "#f3e2a9" },
+  purple: { name: "Purple", hex: "#d9cdea" },
+  blue: { name: "Blue", hex: "#c8dcea" },
+  white: { name: "White", hex: "#fbfaf7" },
+} satisfies Record<string, ColorOption>;
+
+export const collections: Collection[] = [
+  {
+    id: "mock-collection-1",
+    handle: "mini-furniture",
+    title: "Mini furniture",
+    description: "Beanbags, sofas and tables for Smiski",
+    image: collectionImage("mini-furniture", ""),
+  },
+  {
+    id: "mock-collection-2",
+    handle: "stands-and-shelves",
+    title: "Stands and shelves",
+    description: "For Sonny Angel, Tokidoki and blind boxes",
+    image: collectionImage("stands-and-shelves", ""),
+  },
+  {
+    id: "mock-collection-3",
+    handle: "seasonal-and-limited",
+    title: "Seasonal and limited",
+    description: "Holiday drops while they last",
+    image: collectionImage("seasonal-and-limited", ""),
+  },
+  {
+    id: "mock-collection-4",
+    handle: "bag-tags-and-charms",
+    title: "Bag tags and charms",
+    description: "Personalized with any name",
+    image: collectionImage("bag-tags-and-charms", ""),
+  },
+  {
+    id: "mock-collection-5",
+    handle: "cake-toppers",
+    title: "Cake toppers",
+    description: "Names, ages and party themes",
+    image: collectionImage("cake-toppers", ""),
+  },
+  {
+    id: "mock-collection-6",
+    handle: "sensory-and-pretend-play",
+    title: "Sensory and pretend play",
+    description: "Play food, shapes and fidget sets",
+    image: collectionImage("sensory-and-pretend-play", ""),
+  },
+];
+
+export const products: Product[] = [
+  {
+    id: "mock-product-1",
+    handle: "mini-beanbag-chair",
+    title: "Mini beanbag chair",
+    subtitle: "Fits Smiski figures",
+    price: usd("10.00"),
+    featuredImage: productImage("mini-beanbag-chair", "Sage green mini beanbag chair"),
+    colors: [COLORS.green, COLORS.pink, COLORS.yellow, COLORS.purple],
+    colorCount: 18,
+    personalizable: false,
+    availableForSale: true,
+    collectionHandles: ["mini-furniture"],
+    tags: ["bestseller", "smiski"],
+  },
+  {
+    id: "mock-product-2",
+    handle: "three-tier-display-stand",
+    title: "Three-tier display stand",
+    subtitle: "Holds 9 Sonny Angel figures",
+    price: usd("18.00"),
+    featuredImage: productImage("three-tier-display-stand", "Pink three-tier display stand"),
+    colors: [COLORS.pink, COLORS.white, COLORS.blue],
+    colorCount: 3,
+    personalizable: false,
+    availableForSale: true,
+    collectionHandles: ["stands-and-shelves"],
+    tags: ["bestseller", "sonny-angel"],
+  },
+  {
+    id: "mock-product-3",
+    handle: "name-bag-tag",
+    title: "Name bag tag",
+    subtitle: "Your name, up to 10 letters",
+    price: usd("12.00"),
+    featuredImage: productImage("name-bag-tag", "Bag tag printed with the name Ava"),
+    colors: [COLORS.yellow, COLORS.pink, COLORS.green, COLORS.blue],
+    colorCount: 4,
+    personalizable: true,
+    availableForSale: true,
+    collectionHandles: ["bag-tags-and-charms"],
+    tags: ["bestseller", "personalized"],
+  },
+  {
+    id: "mock-product-4",
+    handle: "custom-cake-topper",
+    title: "Custom cake topper",
+    subtitle: "Name and age, in any of 18 colors",
+    price: usd("22.00"),
+    featuredImage: productImage("custom-cake-topper", "Cake topper reading Mia 5"),
+    colors: [COLORS.white, COLORS.pink, COLORS.purple],
+    colorCount: 18,
+    personalizable: true,
+    availableForSale: true,
+    collectionHandles: ["cake-toppers"],
+    tags: ["bestseller", "personalized"],
+  },
+  {
+    id: "mock-product-5",
+    handle: "mini-sofa",
+    title: "Mini sofa",
+    subtitle: "Seats two Smiski figures",
+    price: usd("14.00"),
+    featuredImage: productImage("mini-sofa", "Light blue mini sofa"),
+    colors: [COLORS.blue, COLORS.pink, COLORS.green],
+    colorCount: 12,
+    personalizable: false,
+    availableForSale: true,
+    collectionHandles: ["mini-furniture"],
+    tags: ["smiski"],
+  },
+  {
+    id: "mock-product-6",
+    handle: "cube-display-shelf",
+    title: "Cube display shelf",
+    subtitle: "Six cubes for Tokidoki and blind boxes",
+    price: usd("24.00"),
+    featuredImage: productImage("cube-display-shelf", "Sage green six-cube display shelf"),
+    colors: [COLORS.green, COLORS.white, COLORS.pink],
+    colorCount: 6,
+    personalizable: false,
+    availableForSale: true,
+    collectionHandles: ["stands-and-shelves"],
+    tags: ["tokidoki"],
+  },
+  {
+    id: "mock-product-7",
+    handle: "pretend-play-food-set",
+    title: "Pretend-play food set",
+    subtitle: "Eight pieces, sized for small hands",
+    price: usd("20.00"),
+    featuredImage: productImage("pretend-play-food-set", "Pastel play food pieces"),
+    colors: [COLORS.yellow, COLORS.green, COLORS.pink],
+    colorCount: 3,
+    personalizable: false,
+    availableForSale: true,
+    collectionHandles: ["sensory-and-pretend-play"],
+    tags: [],
+  },
+  {
+    id: "mock-product-8",
+    handle: "snowflake-ornament",
+    title: "Snowflake ornament",
+    subtitle: "Limited holiday drop",
+    price: usd("8.00"),
+    featuredImage: productImage("snowflake-ornament", "White snowflake ornament"),
+    colors: [COLORS.white, COLORS.blue],
+    colorCount: 2,
+    personalizable: true,
+    availableForSale: true,
+    collectionHandles: ["seasonal-and-limited"],
+    tags: ["seasonal"],
+  },
+];

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Placeholder art: bag tags and charms">
+<defs><pattern id="l" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1.1" fill="rgba(59,47,44,.09)"/></pattern></defs>
+<rect width="400" height="400" fill="#f3e2a9"/>
+<svg x="60.0" y="60.0" width="280.0" height="280.0" viewBox="0 0 40 40"><rect x="6" y="11" width="28" height="20" rx="6" fill="#fffdf9"/><circle cx="12" cy="21" r="2.5" fill="#f3e2a9"/><rect x="6" y="11" width="28" height="20" rx="6" fill="url(#l)"/></svg>
+</svg>
