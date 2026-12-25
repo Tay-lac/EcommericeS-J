@@ -22,8 +22,8 @@ type FieldProps = {
 export const fieldId = (idPrefix: string, name: string) => `${idPrefix}-${name}`;
 
 const control =
-  "w-full rounded-media border bg-shell px-4 text-base text-cocoa-900 placeholder:text-cocoa-600 " +
-  "transition-colors duration-200 ease-settle focus-visible:border-berry-700";
+  "w-full rounded-media border bg-shell px-4 text-base text-ink-900 placeholder:text-ink-600 " +
+  "transition-colors duration-200 ease-settle focus-visible:border-action";
 
 function describedBy(id: string, hint: unknown, error: unknown) {
   return [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
@@ -42,11 +42,11 @@ function FieldShell({
     <div className={className}>
       <label htmlFor={id} className="mb-2 block text-sm font-semibold">
         {label}
-        {!required && <span className="font-normal text-cocoa-600"> (optional)</span>}
+        {!required && <span className="font-normal text-ink-600"> (optional)</span>}
       </label>
       {children}
       {hint && (
-        <p id={`${id}-hint`} className="mt-1.5 text-xs text-cocoa-600">
+        <p id={`${id}-hint`} className="mt-1.5 text-xs text-ink-600">
           {hint}
         </p>
       )}
@@ -171,7 +171,7 @@ export function RadioGroupField({
     >
       <legend className="mb-2 text-sm font-semibold">
         {label}
-        {!required && <span className="font-normal text-cocoa-600"> (optional)</span>}
+        {!required && <span className="font-normal text-ink-600"> (optional)</span>}
       </legend>
       <div className="flex flex-wrap gap-2.5">
         {options.map((option) => (
@@ -187,7 +187,7 @@ export function RadioGroupField({
             <span
               className={cn(
                 "block rounded-full border-[1.5px] bg-shell px-4 py-2.5 text-sm font-medium transition-colors duration-200 ease-settle",
-                "peer-checked:border-berry-700 peer-checked:bg-petal-50 peer-checked:font-semibold",
+                "peer-checked:border-action peer-checked:bg-petal-50 peer-checked:font-semibold",
                 "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-petal-700",
                 error ? "border-danger" : "border-line",
               )}
@@ -198,7 +198,7 @@ export function RadioGroupField({
         ))}
       </div>
       {hint && (
-        <p id={`${id}-hint`} className="mt-1.5 text-xs text-cocoa-600">
+        <p id={`${id}-hint`} className="mt-1.5 text-xs text-ink-600">
           {hint}
         </p>
       )}

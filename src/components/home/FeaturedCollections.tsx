@@ -27,7 +27,7 @@ export function FeaturedCollections({ collections }: { collections: Collection[]
                 <span className="block font-display text-lg leading-tight font-bold tracking-[-0.02em]">
                   {collection.title}
                 </span>
-                <span className="block text-sm text-cocoa-600">{collection.description}</span>
+                <span className="block text-sm text-ink-600">{collection.description}</span>
               </span>
             </Link>
           </li>

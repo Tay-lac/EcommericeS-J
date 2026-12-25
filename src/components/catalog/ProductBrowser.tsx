@@ -76,7 +76,7 @@ export async function ProductBrowser({
             {activeCount > 0 && (
               <span className="rounded-full bg-petal-100 px-2 text-xs leading-5">{activeCount} on</span>
             )}
-            <span aria-hidden className="ml-auto text-cocoa-600 transition-transform group-open:rotate-45">
+            <span aria-hidden className="ml-auto text-ink-600 transition-transform group-open:rotate-45">
               +
             </span>
           </summary>
@@ -86,7 +86,7 @@ export async function ProductBrowser({
         </details>
 
         <div className="mt-5 mb-5 flex flex-wrap items-center gap-2">
-          <p aria-live="polite" className="mr-2 text-sm text-cocoa-600">
+          <p aria-live="polite" className="mr-2 text-sm text-ink-600">
             {products.length} {products.length === 1 ? "product" : "products"}
           </p>
           {removable.map((chip) => (
@@ -116,9 +116,9 @@ export async function ProductBrowser({
         {products.length > 0 ? (
           <ProductGrid products={products} />
         ) : (
-          <div className="rounded-panel bg-sage-50 px-6 py-14 text-center">
+          <div className="rounded-panel bg-petal-50 px-6 py-14 text-center">
             <p className="font-display text-xl font-bold">Nothing matches that yet.</p>
-            <p className="mx-auto mt-2 max-w-[42ch] text-cocoa-600">
+            <p className="mx-auto mt-2 max-w-[42ch] text-ink-600">
               Try fewer filters, or tell us what you&apos;re looking for. If we can print it, we can make it.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">

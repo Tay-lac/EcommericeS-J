@@ -34,7 +34,7 @@ export default function ContactPage() {
         <aside className="grid gap-6" aria-label="Other ways to reach us">
           <div className="rounded-card border border-line bg-shell p-6">
             <h2 className="text-lg">Message us on social</h2>
-            <p className="mt-1 text-sm text-cocoa-600">
+            <p className="mt-1 text-sm text-ink-600">
               The fastest way to reach us, and where new prints show up first.
             </p>
             <SocialLinks className="mt-4" />
@@ -42,7 +42,7 @@ export default function ContactPage() {
 
           <div className="rounded-card bg-petal-50 p-6">
             <h2 className="flex items-center gap-2 text-lg">
-              <MapPin aria-hidden className="size-5 text-berry-700" />
+              <MapPin aria-hidden className="size-5 text-petal-700" />
               Local pickup
             </h2>
             <p className="mt-2 text-sm">
@@ -52,7 +52,7 @@ export default function ContactPage() {
           </div>
 
           <p className="flex gap-2.5 text-sm">
-            <CircleHelp aria-hidden className="mt-0.5 size-4 shrink-0 text-berry-700" />
+            <CircleHelp aria-hidden className="mt-0.5 size-4 shrink-0 text-petal-700" />
             <span>
               Looking for a quick answer? Try the{" "}
               <Link href="/faq" className="font-semibold text-petal-700 underline underline-offset-2">

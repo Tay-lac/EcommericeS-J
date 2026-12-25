@@ -9,7 +9,7 @@ import { siteConfig } from "@/config/site";
 import { MobileNav } from "./MobileNav";
 
 const iconButton =
-  "relative grid size-[42px] place-items-center rounded-full border border-line bg-shell text-cocoa-900 " +
+  "relative grid size-[42px] place-items-center rounded-full border border-line bg-shell text-ink-900 " +
   "transition-colors duration-200 ease-settle hover:border-petal-300";
 
 /**
@@ -18,10 +18,10 @@ const iconButton =
  */
 export function Header() {
   return (
-    <header className="relative z-20 border-b border-line bg-cream">
-      <Container className="flex items-center gap-8 py-[1.1rem]">
+    <header className="relative z-20 border-b border-line bg-blush">
+      <Container className="flex items-center gap-8 py-2">
         <Link href="/" className="shrink-0">
-          <Logo className="h-7 sm:h-[34px]" />
+          <Logo className="h-14 sm:h-[72px]" preload />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">

@@ -75,12 +75,12 @@ export function FormSuccess({ title, children }: { title: string; children: Reac
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => ref.current?.focus(), []);
   return (
-    <div className="rounded-panel border border-line bg-sage-50 p-8 text-center sm:p-10">
-      <CircleCheck aria-hidden className="mx-auto size-10 text-berry-700" />
+    <div className="rounded-panel border border-line bg-petal-50 p-8 text-center sm:p-10">
+      <CircleCheck aria-hidden className="mx-auto size-10 text-petal-700" />
       <h2 ref={ref} tabIndex={-1} className="mt-4 text-2xl">
         {title}
       </h2>
-      <div className="mx-auto mt-3 grid max-w-[46ch] gap-3 text-cocoa-600">{children}</div>
+      <div className="mx-auto mt-3 grid max-w-[46ch] gap-3 text-ink-600">{children}</div>
     </div>
   );
 }

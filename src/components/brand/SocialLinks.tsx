@@ -15,7 +15,7 @@ export function SocialLinks({ className }: { className?: string }) {
             className="inline-flex items-baseline gap-1.5 rounded-full border border-line bg-shell px-4 py-2 text-sm transition-colors duration-200 ease-settle hover:border-petal-300"
           >
             <span className="font-semibold">{social.label}</span>
-            <span className="text-cocoa-600">{social.handle}</span>
+            <span className="text-ink-600">{social.handle}</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>

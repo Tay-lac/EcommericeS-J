@@ -13,7 +13,7 @@ export function MadeInLasCruces() {
           <h2 id="story-heading" className="mt-2 text-section">
             A family print shop, one layer at a time.
           </h2>
-          <p className="mt-4 max-w-[52ch] text-cocoa-600">
+          <p className="mt-4 max-w-[52ch] text-ink-600">
             Every piece is designed and 3D printed by our family in Las Cruces, New Mexico. Nothing sits in a
             warehouse: we print your order in the color you pick, then pack it ourselves.
           </p>

@@ -144,7 +144,7 @@ export function CustomOrderForm({ live }: { live: boolean }) {
         <Button type="submit" disabled={pending} className="h-12 min-w-[12rem]">
           {pending ? "Sending…" : "Send my request"}
         </Button>
-        <p className="text-sm text-cocoa-600">No payment now. We&apos;ll send a quote first.</p>
+        <p className="text-sm text-ink-600">No payment now. We&apos;ll send a quote first.</p>
       </div>
     </form>
   );

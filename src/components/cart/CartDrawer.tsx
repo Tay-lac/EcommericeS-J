@@ -33,7 +33,7 @@ export function CartDrawer() {
       onClick={(event) => {
         if (event.target === event.currentTarget) closeCart();
       }}
-      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-cream text-cocoa-900 shadow-pop transition-transform duration-300 ease-settle backdrop:bg-cocoa-900/40 open:flex open:flex-col sm:rounded-l-panel starting:open:translate-x-full"
+      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-blush text-ink-900 shadow-pop transition-transform duration-300 ease-settle backdrop:bg-ink-900/40 open:flex open:flex-col sm:rounded-l-panel starting:open:translate-x-full"
     >
       <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
         <h2 id="cart-drawer-title" className="font-display text-xl">
@@ -50,7 +50,7 @@ export function CartDrawer() {
       </div>
       {/* Only load the contents while open, so closed drawers cost nothing. */}
       {isOpen && (
-        <Suspense fallback={<p className="p-6 text-cocoa-600">Loading your cart…</p>}>
+        <Suspense fallback={<p className="p-6 text-ink-600">Loading your cart…</p>}>
           <CartView layout="drawer" onNavigate={closeCart} />
         </Suspense>
       )}

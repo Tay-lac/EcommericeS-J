@@ -63,7 +63,7 @@ export function CartView({ layout, onNavigate }: CartViewProps) {
           <ShoppingBag className="size-7" />
         </span>
         <p className="mt-5 font-display text-xl font-semibold">Your cart is empty</p>
-        <p className="mt-2 max-w-[34ch] text-cocoa-600">
+        <p className="mt-2 max-w-[34ch] text-ink-600">
           Mini furniture, display stands and name tags are waiting on the shelf.
         </p>
         <ButtonLink href="/shop" onClick={onNavigate} className="mt-6">
@@ -119,13 +119,13 @@ export function CartView({ layout, onNavigate }: CartViewProps) {
             {formatMoney(optimisticCart.subtotal)}
           </dd>
         </div>
-        <div className="flex items-baseline justify-between gap-4 text-sm text-cocoa-600">
+        <div className="flex items-baseline justify-between gap-4 text-sm text-ink-600">
           <dt>Shipping</dt>
           <dd>Calculated at checkout</dd>
         </div>
       </dl>
-      <p className="flex gap-2 rounded-media bg-sage-50 px-3 py-2.5 text-sm">
-        <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-berry-700" />
+      <p className="flex gap-2 rounded-media bg-petal-50 px-3 py-2.5 text-sm">
+        <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-petal-700" />
         <span>
           Free local pickup in {siteConfig.location.split(",")[0]}. Choose it at checkout, where you can also
           enter a discount code.
@@ -137,9 +137,7 @@ export function CartView({ layout, onNavigate }: CartViewProps) {
           View full cart
         </ButtonLink>
       )}
-      <p className="text-center text-xs text-cocoa-600">
-        Made to order. Ships in {siteConfig.processingTime}.
-      </p>
+      <p className="text-center text-xs text-ink-600">Made to order. Ships in {siteConfig.processingTime}.</p>
     </div>
   );
 
@@ -162,7 +160,7 @@ export function CartView({ layout, onNavigate }: CartViewProps) {
             {lines}
             <LiveMessage message={message} />
           </div>
-          <div className="border-t border-line bg-cream px-5 py-5 sm:px-6">{summary}</div>
+          <div className="border-t border-line bg-blush px-5 py-5 sm:px-6">{summary}</div>
         </>
       )}
     </>

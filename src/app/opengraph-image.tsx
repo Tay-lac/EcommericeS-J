@@ -16,8 +16,7 @@ export const alt = `${siteConfig.name}: ${siteConfig.description}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// The logo's letters are outlined paths, so it renders without loading a font.
-const logo = await readFile(join(process.cwd(), "public/images/sj-logo-stacked.svg"), "base64");
+const logo = await readFile(join(process.cwd(), "public/images/kawaii-dream-shop-logo.png"), "base64");
 
 export default async function OpenGraphImage() {
   return new ImageResponse(
@@ -29,10 +28,10 @@ export default async function OpenGraphImage() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        background: "#FFF4F7",
+        background: "#FFF5FA",
         // Faint print-layer lines, the site's signature texture.
-        backgroundImage: "repeating-linear-gradient(0deg, rgba(168,50,90,0.04) 0 2px, transparent 2px 9px)",
-        color: "#3F2A33",
+        backgroundImage: "repeating-linear-gradient(0deg, rgba(74,26,53,0.04) 0 2px, transparent 2px 9px)",
+        color: "#4A1A35",
         fontSize: 34,
         gap: 36,
       }}
@@ -45,7 +44,7 @@ export default async function OpenGraphImage() {
           width: 460,
           height: 460,
           borderRadius: 9999,
-          background: "#FDD3DF",
+          background: "#FDD5EA",
         }}
       />
       <div
@@ -56,10 +55,10 @@ export default async function OpenGraphImage() {
           width: 420,
           height: 420,
           borderRadius: 9999,
-          background: "#C9D6BE",
+          background: "#FCB7DD",
         }}
       />
-      <img src={`data:image/svg+xml;base64,${logo}`} height={260} alt="" />
+      <img src={`data:image/png;base64,${logo}`} width={375} height={340} alt="" />
       <div style={{ display: "flex", textAlign: "center", maxWidth: 900 }}>
         3D printed mini furniture, display stands and personalized gifts from Las Cruces, NM
       </div>

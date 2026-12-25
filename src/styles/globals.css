@@ -1,7 +1,7 @@
-/* S&J Maker Co. design tokens (Tailwind CSS v4).
+/* Kawaii Dream Shop design tokens (Tailwind CSS v4).
    Source of truth: the design system in the project files (theme.css).
-   Every utility is generated from these tokens: bg-cream, text-cocoa-900,
-   bg-petal-100, text-berry-700, rounded-card, shadow-lift, font-display, ease-settle...
+   Every utility is generated from these tokens: bg-blush, text-ink-900,
+   bg-petal-100, bg-action, rounded-card, shadow-lift, font-display, ease-settle...
    To rebrand for another client, this block is the first thing you change. */
 
 @import "tailwindcss";
@@ -13,34 +13,30 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Neutrals: a warm blush, never grey. (v2: shifted from cream toward pink.) */
-  --color-cream: #fff4f7; /* page background */
-  --color-shell: #fffbfc; /* card / raised surface */
-  --color-line: #f2d9e1; /* borders, dividers */
+  /* Neutrals: blush white like the logo's letters, never grey */
+  --color-blush: #fff5fa; /* page background */
+  --color-shell: #ffffff; /* card / raised surface */
+  --color-line: #f9d3e6; /* borders, dividers */
 
-  /* Cocoa: text, with a little plum in it. 900 on cream = 12.3:1, 600 on cream = 6.0:1 (AA) */
-  --color-cocoa-900: #3f2a33;
-  --color-cocoa-600: #6f5862; /* still 4.8:1 on petal-100 bands */
-  --color-cocoa-400: #b39aa5; /* decorative only, fails AA for text */
+  /* Ink (deep plum, a darkened logo pink): text. 900 on blush = 13.2:1, 600 = 6.7:1 (both AA) */
+  --color-ink-900: #4a1a35;
+  --color-ink-600: #8a3d66;
+  --color-ink-400: #c99ab3; /* decorative only, fails AA for text */
 
-  /* Petal (pink): fills, bands and highlights */
-  --color-petal-50: #ffedf2;
-  --color-petal-100: #fdd3df; /* cocoa-900 text on it = 9.8:1 */
-  --color-petal-300: #f4a6be;
-  --color-petal-700: #a8325a; /* rose text/links on cream = 6.0:1 */
+  /* Petal (bubblegum pink, sampled from the logo): fills and highlights */
+  --color-petal-50: #fff0f7;
+  --color-petal-100: #fdd5ea; /* the logo's cloud fill; ink-900 text on it = 10.7:1 */
+  --color-petal-200: #fcb7dd; /* the logo's deeper cloud; bands. ink-900 text on it = 8.7:1 */
+  --color-petal-300: #fe87bc; /* the logo's outline pink; decorative only */
+  --color-petal-700: #a8286a; /* berry text/links on blush = 6.2:1 */
 
-  /* Berry (deep pink): primary actions. White text on 700 = 5.7:1, on 900 = 7.2:1 */
-  --color-berry-700: #b4366a;
-  --color-berry-900: #9e2a58; /* hover / pressed */
-  --color-on-berry: #ffffff; /* text on berry buttons */
-
-  /* Sage: the secondary accent. Calm bands, success states, the logo ampersand */
-  --color-sage-50: #eef3ea;
-  --color-sage-100: #c9d6be; /* cocoa-900 text on it = 8.6:1 */
+  /* Action (bow pink): primary buttons */
+  --color-action: #d6246e; /* white text on it = 4.8:1 */
+  --color-action-dark: #b8175f; /* hover / pressed */
+  --color-on-action: #ffffff; /* text on action buttons */
 
   /* Brand-only colors */
-  --color-logo-sage: #5e7f63; /* the ampersand in the logo */
-  --color-layer: rgb(168 50 90 / 0.08); /* 3D-print layer-line texture */
+  --color-layer: rgb(74 26 53 / 0.09); /* 3D-print layer-line texture */
 
   /* Status (kept apart from brand accents) */
   --color-success: #3e7a4f;
@@ -77,10 +73,10 @@
   --radius-panel: 2rem; /* big bands (custom orders, hero art) */
   /* buttons use rounded-full */
 
-  /* ---------- Shadow: rosy tint, never neutral grey ---------- */
-  --shadow-rest: 0 1px 2px rgb(120 40 72 / 0.06);
-  --shadow-lift: 0 1px 2px rgb(120 40 72 / 0.06), 0 14px 28px -14px rgb(150 50 90 / 0.25);
-  --shadow-pop: 0 2px 4px rgb(120 40 72 / 0.08), 0 24px 48px -20px rgb(150 50 90 / 0.32);
+  /* ---------- Shadow: plum tint, never neutral grey ---------- */
+  --shadow-rest: 0 1px 2px rgb(74 26 53 / 0.06);
+  --shadow-lift: 0 1px 2px rgb(74 26 53 / 0.06), 0 14px 28px -14px rgb(74 26 53 / 0.22);
+  --shadow-pop: 0 2px 4px rgb(74 26 53 / 0.08), 0 24px 48px -20px rgb(74 26 53 / 0.3);
 
   /* ---------- Motion ---------- */
   --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1); /* default: quick start, soft landing */
@@ -115,7 +111,7 @@
   }
 
   body {
-    @apply bg-cream font-sans text-base text-cocoa-900 antialiased;
+    @apply bg-blush font-sans text-base text-ink-900 antialiased;
   }
 
   h1,
@@ -129,7 +125,7 @@
   }
 
   ::selection {
-    @apply bg-petal-100 text-cocoa-900;
+    @apply bg-petal-100 text-ink-900;
   }
 }
 

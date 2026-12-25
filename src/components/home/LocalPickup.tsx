@@ -10,7 +10,7 @@ export function LocalPickup() {
             <h2 id="pickup-heading" className="text-lg">
               Local to Las Cruces?
             </h2>
-            <p className="text-cocoa-600">Choose free local pickup at checkout and skip shipping.</p>
+            <p className="text-ink-600">Choose free local pickup at checkout and skip shipping.</p>
           </div>
           <ButtonLink href="/contact" variant="ghost">
             Contact us
