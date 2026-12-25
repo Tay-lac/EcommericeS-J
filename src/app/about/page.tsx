@@ -66,9 +66,9 @@ export default async function AboutPage() {
             Our story
           </p>
           <h2 className="mt-2 text-section">Small things, made with a lot of care.</h2>
-          <div className="mt-5 grid max-w-[56ch] gap-4 text-cocoa-600">
+          <div className="mt-5 grid max-w-[56ch] gap-4 text-ink-600">
             <p>
-              S&amp;J Maker Co. is our family&apos;s 3D print shop. It grew from a simple idea: tiny
+              Kawaii Dream Shop is our family&apos;s 3D print shop. It grew from a simple idea: tiny
               collectible figures deserve their own furniture and a proper place to be displayed.
             </p>
             <p>
@@ -89,25 +89,25 @@ export default async function AboutPage() {
             {promises.map((promise) => (
               <li key={promise.label}>
                 <p className="font-display text-3xl font-bold">{promise.value}</p>
-                <p className="text-cocoa-900">{promise.label}</p>
+                <p className="text-ink-900">{promise.label}</p>
               </li>
             ))}
           </ul>
         </div>
       </Container>
 
-      <Section id="how-we-make" title="How a print is made" className="bg-sage-50">
+      <Section id="how-we-make" title="How a print is made" className="bg-petal-50">
         <ol className="grid gap-5 md:grid-cols-3">
           {steps.map((step, index) => (
             <li key={step.title} className="rounded-card bg-shell p-6 shadow-rest">
               <div className="flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-full bg-sage-100 text-berry-700">
+                <span className="grid size-11 place-items-center rounded-full bg-petal-200 text-petal-700">
                   <step.icon aria-hidden className="size-5" />
                 </span>
-                <span className="text-sm font-semibold text-cocoa-600">Step {index + 1}</span>
+                <span className="text-sm font-semibold text-ink-600">Step {index + 1}</span>
               </div>
               <h3 className="mt-4 text-xl">{step.title}</h3>
-              <p className="mt-2 text-cocoa-600">{step.body}</p>
+              <p className="mt-2 text-ink-600">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -115,7 +115,7 @@ export default async function AboutPage() {
 
       <Section id="what-we-make" title="What we make" action={{ label: "Shop everything", href: "/shop" }}>
         {collections.length === 0 && (
-          <p className="text-cocoa-600">
+          <p className="text-ink-600">
             Mini furniture, display stands, bag tags, cake toppers and pretend-play sets.
           </p>
         )}

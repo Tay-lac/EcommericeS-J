@@ -38,7 +38,7 @@ export function Hero({ products }: { products: Product[] }) {
         )}
 
         <div>
-          <p className="max-w-[38ch] text-lg text-cocoa-600">
+          <p className="max-w-[38ch] text-lg text-ink-600">
             Our family designs and prints every piece in Las Cruces, New Mexico. You pick the color, we print
             it, and it&apos;s ready in {siteConfig.processingTime.replace(" business days", " days")}.
           </p>
@@ -48,7 +48,7 @@ export function Hero({ products }: { products: Product[] }) {
               Ask for something custom
             </ButtonLink>
           </div>
-          <p className="mt-6 text-sm text-cocoa-600">Free pickup in Las Cruces · Ships across the US</p>
+          <p className="mt-6 text-sm text-ink-600">Free pickup in Las Cruces · Ships across the US</p>
         </div>
       </Container>
     </section>

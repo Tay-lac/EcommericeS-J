@@ -45,7 +45,7 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
           setOpen(!isOpen);
           setOpenedAt(pathname);
         }}
-        className="grid size-[42px] place-items-center rounded-full border border-line bg-shell text-cocoa-900"
+        className="grid size-[42px] place-items-center rounded-full border border-line bg-shell text-ink-900"
       >
         {isOpen ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
         <span className="sr-only">Menu</span>
@@ -55,7 +55,7 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
         id={panelId}
         aria-label="Main"
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full border-b border-line bg-cream shadow-pop"
+        className="absolute inset-x-0 top-full border-b border-line bg-blush shadow-pop"
       >
         <ul className="mx-auto flex max-w-[1180px] flex-col px-4 py-3 sm:px-6">
           {links.map((link) => (

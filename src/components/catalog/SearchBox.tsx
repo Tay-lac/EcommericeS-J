@@ -18,7 +18,7 @@ export function SearchBox({ action, search }: SearchBoxProps) {
       </label>
       <Search
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-cocoa-600"
+        className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-ink-600"
       />
       <input
         id="product-search"
@@ -28,7 +28,7 @@ export function SearchBox({ action, search }: SearchBoxProps) {
         placeholder="Search beanbags, bag tags, Sonny Angel..."
         maxLength={80}
         autoComplete="off"
-        className="h-12 w-full rounded-full border border-line bg-shell pr-28 pl-11 text-base placeholder:text-cocoa-600 focus-visible:border-berry-700"
+        className="h-12 w-full rounded-full border border-line bg-shell pr-28 pl-11 text-base placeholder:text-ink-600 focus-visible:border-action"
       />
       {search.collection && <input type="hidden" name="collection" value={search.collection} />}
       {search.color && <input type="hidden" name="color" value={search.color} />}
@@ -36,7 +36,7 @@ export function SearchBox({ action, search }: SearchBoxProps) {
       {search.sort !== "featured" && <input type="hidden" name="sort" value={search.sort} />}
       <button
         type="submit"
-        className="absolute top-1.5 right-1.5 bottom-1.5 rounded-full bg-berry-700 px-4 text-sm font-semibold text-on-berry transition-colors duration-200 ease-settle hover:bg-berry-900"
+        className="absolute top-1.5 right-1.5 bottom-1.5 rounded-full bg-action px-4 text-sm font-semibold text-on-action transition-colors duration-200 ease-settle hover:bg-action-dark"
       >
         Search
       </button>

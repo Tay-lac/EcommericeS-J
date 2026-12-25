@@ -31,7 +31,7 @@ export function ProductReviews({ summary, productId }: { summary: ReviewSummary;
               </span>
             </p>
           ) : (
-            <p className="mt-3 text-cocoa-600">No reviews yet. Bought this one? Be the first to share it.</p>
+            <p className="mt-3 text-ink-600">No reviews yet. Bought this one? Be the first to share it.</p>
           )}
 
           {reviews.length > 0 && (
@@ -46,11 +46,11 @@ export function ProductReviews({ summary, productId }: { summary: ReviewSummary;
                       </h3>
                     )}
                     <p className="mt-2 whitespace-pre-line">{review.body}</p>
-                    <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-cocoa-600">
+                    <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-600">
                       <span>{review.author}</span>
                       <time dateTime={review.createdAt}>{dateFormat.format(new Date(review.createdAt))}</time>
                       {review.verifiedBuyer && (
-                        <span className="inline-flex items-center gap-1 text-berry-700">
+                        <span className="inline-flex items-center gap-1 text-petal-700">
                           <BadgeCheck aria-hidden className="size-4" /> Verified buyer
                         </span>
                       )}

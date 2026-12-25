@@ -1,6 +1,6 @@
-# S&J Maker Co.
+# Kawaii Dream Shop
 
-Storefront for S&J Maker Co., a family 3D printing studio in Las Cruces, New Mexico.
+Storefront for Kawaii Dream Shop, a family 3D printing studio in Las Cruces, New Mexico.
 Headless Shopify: this Next.js site handles browsing, and Shopify handles checkout, payments,
 inventory, discounts, shipping and local pickup.
 
@@ -40,7 +40,7 @@ src/
 ├─ app/                 # Routes only: fetch data, arrange components
 ├─ components/
 │  ├─ ui/               # Design-system primitives: Button, Container, Section, Swatches
-│  ├─ brand/            # Logo, layer-line texture
+│  ├─ brand/            # Logo (Kawaii Dream Shop badge), layer-line texture
 │  ├─ layout/           # Header, MobileNav, Footer, NewsletterForm
 │  ├─ home/             # Homepage sections
 │  └─ product/          # ProductCard, ProductImage
@@ -84,4 +84,5 @@ gets that prefix. `src/lib/env.ts` validates everything at startup.
 ## Placeholder content
 
 Product names, prices, images and reviews are stand-ins. Search for `PLACEHOLDER` to find them.
-The logo is a stand-in until the family supplies a final version.
+The logo is the family's Kawaii Dream Shop badge (`public/images/kawaii-dream-shop-logo.png`),
+rendered by `src/components/brand/Logo.tsx`. The pink tokens in `globals.css` are sampled from it.

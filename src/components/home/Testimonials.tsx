@@ -30,7 +30,7 @@ export function Testimonials({ testimonials, reviewCount }: TestimonialsProps) {
                 {"☆".repeat(5 - t.rating)}
               </p>
               <blockquote className="m-0 text-[1.05rem]">&ldquo;{t.quote}&rdquo;</blockquote>
-              <figcaption className="text-sm text-cocoa-600">
+              <figcaption className="text-sm text-ink-600">
                 {t.placeholder && "Placeholder review, "}
                 {t.author}
                 {t.source && `, on ${t.source}`}

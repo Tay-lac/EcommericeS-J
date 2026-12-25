@@ -81,10 +81,10 @@ export default function FaqPage() {
                       {item.question}
                       <ChevronDown
                         aria-hidden
-                        className="size-5 shrink-0 text-cocoa-600 transition-transform duration-200 ease-settle group-open:rotate-180"
+                        className="size-5 shrink-0 text-ink-600 transition-transform duration-200 ease-settle group-open:rotate-180"
                       />
                     </summary>
-                    <div className="grid gap-3 px-5 pb-5 text-cocoa-600">
+                    <div className="grid gap-3 px-5 pb-5 text-ink-600">
                       {item.answer.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>
                       ))}

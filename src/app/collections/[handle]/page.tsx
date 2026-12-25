@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/collections/[hand
   if (!collection) return {};
   return {
     title: collection.title,
-    description: `${collection.description}. 3D printed to order by S&J Maker Co. in Las Cruces, New Mexico.`,
+    description: `${collection.description}. 3D printed to order by Kawaii Dream Shop in Las Cruces, New Mexico.`,
     alternates: { canonical: `/collections/${collection.handle}` },
   };
 }

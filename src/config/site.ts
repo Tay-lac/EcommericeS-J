@@ -7,8 +7,8 @@ export type NavLink = { label: string; href: string };
 export type SocialLink = { label: string; handle: string; href: string };
 
 export const siteConfig = {
-  name: "S&J Maker Co.",
-  shortName: "S&J Maker",
+  name: "Kawaii Dream Shop",
+  shortName: "Kawaii Dream",
   description:
     "Mini furniture, display stands, bag tags and cake toppers, designed and 3D printed by our family in Las Cruces, New Mexico.",
   location: "Las Cruces, New Mexico",

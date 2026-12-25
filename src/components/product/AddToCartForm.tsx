@@ -98,14 +98,14 @@ export function AddToCartForm({ variants, personalization, featuredImageUrl, not
           <p className="font-display text-3xl leading-none font-bold tabular-nums">
             {formatMoney(variant.price)}
           </p>
-          {note && <p className="mt-2 text-sm text-cocoa-600">{note}</p>}
+          {note && <p className="mt-2 text-sm text-ink-600">{note}</p>}
         </div>
       )}
 
       {hasColors && (
         <fieldset>
           <legend className="mb-3 text-sm font-semibold">
-            Color: <span className="font-normal text-cocoa-600">{variant?.color?.name}</span>
+            Color: <span className="font-normal text-ink-600">{variant?.color?.name}</span>
             {variant && !variant.availableForSale && (
               <span className="font-normal text-danger"> (sold out)</span>
             )}
@@ -131,9 +131,9 @@ export function AddToCartForm({ variants, personalization, featuredImageUrl, not
                     title={v.color.name}
                     className={cn(
                       "block size-10 rounded-full border-[3px] border-shell shadow-[0_0_0_1px_var(--color-line)] transition-shadow duration-200 ease-settle",
-                      "peer-checked:shadow-[0_0_0_2px_var(--color-berry-700)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-petal-700",
+                      "peer-checked:shadow-[0_0_0_2px_var(--color-action)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-petal-700",
                       !v.availableForSale &&
-                        "opacity-50 after:absolute after:top-1/2 after:left-1 after:h-0.5 after:w-8 after:-rotate-45 after:bg-cocoa-600",
+                        "opacity-50 after:absolute after:top-1/2 after:left-1 after:h-0.5 after:w-8 after:-rotate-45 after:bg-ink-600",
                     )}
                     style={{ backgroundColor: v.color.hex }}
                   />
@@ -155,9 +155,9 @@ export function AddToCartForm({ variants, personalization, featuredImageUrl, not
             <div className="mb-2 flex items-baseline justify-between gap-3">
               <label htmlFor={inputId} className="text-sm font-semibold">
                 {field.label}
-                {!field.required && <span className="font-normal text-cocoa-600"> (optional)</span>}
+                {!field.required && <span className="font-normal text-ink-600"> (optional)</span>}
               </label>
-              <span aria-hidden className="text-xs text-cocoa-600 tabular-nums">
+              <span aria-hidden className="text-xs text-ink-600 tabular-nums">
                 {value.length}/{field.maxLength}
               </span>
             </div>
@@ -179,12 +179,12 @@ export function AddToCartForm({ variants, personalization, featuredImageUrl, not
                 if (error) setErrors((prev) => ({ ...prev, [field.label]: "" }));
               }}
               className={cn(
-                "h-12 w-full rounded-media border bg-shell px-4 text-base placeholder:text-cocoa-600 focus-visible:border-berry-700",
+                "h-12 w-full rounded-media border bg-shell px-4 text-base placeholder:text-ink-600 focus-visible:border-action",
                 error ? "border-danger" : "border-line",
               )}
             />
             {field.helpText && (
-              <p id={helpId} className="mt-1.5 text-xs text-cocoa-600">
+              <p id={helpId} className="mt-1.5 text-xs text-ink-600">
                 {field.helpText} Up to {field.maxLength} characters.
               </p>
             )}
@@ -210,7 +210,7 @@ export function AddToCartForm({ variants, personalization, featuredImageUrl, not
           <p
             className={cn(
               "rounded-media px-4 py-3 text-sm",
-              status.tone === "ok" ? "bg-sage-50" : "bg-petal-50 font-medium text-danger",
+              status.tone === "ok" ? "bg-petal-50" : "bg-petal-50 font-medium text-danger",
             )}
           >
             {status.text}

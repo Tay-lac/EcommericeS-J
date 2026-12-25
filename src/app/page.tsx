@@ -39,7 +39,7 @@ export default async function HomePage() {
             siteUrl: env.SITE_URL,
             name: siteConfig.name,
             description: siteConfig.description,
-            logoPath: "/images/sj-logo-stacked.svg",
+            logoPath: "/images/kawaii-dream-shop-logo.png",
             city,
             region,
             socials: siteConfig.socials,

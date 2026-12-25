@@ -10,7 +10,7 @@ import { getCollections } from "@/lib/commerce";
 export const metadata: Metadata = {
   title: "Collections",
   description:
-    "Browse S&J Maker Co. by collection: mini furniture, stands and shelves, bag tags, cake toppers and more.",
+    "Browse Kawaii Dream Shop by collection: mini furniture, stands and shelves, bag tags, cake toppers and more.",
   alternates: { canonical: "/collections" },
 };
 
@@ -26,7 +26,7 @@ export default async function CollectionsPage() {
       />
       <Container className="py-12">
         {collections.length === 0 && (
-          <p className="text-cocoa-600">
+          <p className="text-ink-600">
             We&apos;re sorting our prints into collections. Until then, see everything in the{" "}
             <Link href="/shop" className="font-semibold text-petal-700 underline underline-offset-2">
               shop
@@ -53,11 +53,11 @@ export default async function CollectionsPage() {
                 <div className="flex flex-1 items-end justify-between gap-3 px-2 pt-4 pb-1">
                   <div>
                     <h2 className="text-xl">{collection.title}</h2>
-                    <p className="mt-1 text-sm text-cocoa-600">{collection.description}</p>
+                    <p className="mt-1 text-sm text-ink-600">{collection.description}</p>
                   </div>
                   <ArrowRight
                     aria-hidden
-                    className="size-5 flex-none text-berry-700 transition-transform duration-200 ease-settle group-hover:translate-x-1"
+                    className="size-5 flex-none text-petal-700 transition-transform duration-200 ease-settle group-hover:translate-x-1"
                   />
                 </div>
               </Link>

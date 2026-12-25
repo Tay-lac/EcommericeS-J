@@ -22,7 +22,7 @@ export function PageHeader({ title, description, breadcrumbs, aside, className }
         <div className="min-w-0 flex-1">
           {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="mb-4" />}
           <h1 className="text-section">{title}</h1>
-          {description && <p className="mt-3 max-w-[52ch] text-cocoa-600">{description}</p>}
+          {description && <p className="mt-3 max-w-[52ch] text-ink-600">{description}</p>}
         </div>
         {aside}
       </Container>

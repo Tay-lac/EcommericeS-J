@@ -33,7 +33,7 @@ export function CheckoutButton({ cart, disabled }: { cart: Cart; disabled?: bool
         <Lock aria-hidden className="size-4" />
         Check out
       </Button>
-      <p className="text-center text-xs text-cocoa-600">
+      <p className="text-center text-xs text-ink-600">
         Checkout opens when this preview connects to our store. Until then, order at{" "}
         <a
           href={siteConfig.liveStoreUrl}

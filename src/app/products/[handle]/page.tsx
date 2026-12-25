@@ -92,7 +92,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
 
         <div className="min-w-0">
           <h1 className="text-[clamp(2rem,1.5rem+2vw,2.9rem)] leading-[1.05]">{product.title}</h1>
-          {product.subtitle && <p className="mt-2 text-lg text-cocoa-600">{product.subtitle}</p>}
+          {product.subtitle && <p className="mt-2 text-lg text-ink-600">{product.subtitle}</p>}
           {reviews && reviews.count > 0 && (
             <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-sm hover:underline">
               <Stars rating={reviews.average} />
@@ -118,14 +118,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
 
           <ul className="mt-6 grid gap-3 rounded-card border border-line p-4 text-sm">
             <li className="flex gap-3">
-              <Package aria-hidden className="mt-0.5 size-[18px] flex-none text-berry-700" />
+              <Package aria-hidden className="mt-0.5 size-[18px] flex-none text-petal-700" />
               <span>
                 <strong className="font-semibold">Made to order.</strong> Ready in {siteConfig.processingTime}
                 .
               </span>
             </li>
             <li className="flex gap-3">
-              <MapPin aria-hidden className="mt-0.5 size-[18px] flex-none text-berry-700" />
+              <MapPin aria-hidden className="mt-0.5 size-[18px] flex-none text-petal-700" />
               <span>
                 <strong className="font-semibold">Free local pickup</strong> in Las Cruces, or we ship it to
                 you.
@@ -141,7 +141,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
               </p>
             ))}
             {product.highlights.length > 0 && (
-              <ul className="grid gap-1.5 pl-5 text-cocoa-600 [list-style:disc] marker:text-petal-700">
+              <ul className="grid gap-1.5 pl-5 text-ink-600 [list-style:disc] marker:text-petal-700">
                 {product.highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}
@@ -153,11 +153,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
             <details className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">
                 Shipping and pickup
-                <span aria-hidden className="text-cocoa-600 transition-transform group-open:rotate-45">
+                <span aria-hidden className="text-ink-600 transition-transform group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-sm text-cocoa-600">
+              <p className="mt-3 text-sm text-ink-600">
                 Every order is printed after you buy it and is ready in {siteConfig.processingTime}. Choose
                 free local pickup in {siteConfig.location} at checkout, or have it shipped anywhere in the US.
               </p>
@@ -165,11 +165,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
             <details className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">
                 Care
-                <span aria-hidden className="text-cocoa-600 transition-transform group-open:rotate-45">
+                <span aria-hidden className="text-ink-600 transition-transform group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-sm text-cocoa-600">
+              <p className="mt-3 text-sm text-ink-600">
                 Wipe clean with a damp cloth. Keep out of hot cars and dishwashers: PLA softens above about
                 130°F.
               </p>

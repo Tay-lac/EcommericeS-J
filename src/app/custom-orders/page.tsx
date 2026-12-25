@@ -43,7 +43,7 @@ export default function CustomOrdersPage() {
                 <li key={step.title} className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
                   <span
                     aria-hidden
-                    className="row-span-2 font-display text-2xl leading-none font-extrabold text-berry-700"
+                    className="row-span-2 font-display text-2xl leading-none font-extrabold text-petal-700"
                   >
                     {index + 1}
                   </span>
@@ -59,7 +59,7 @@ export default function CustomOrdersPage() {
               <Sparkles aria-hidden className="size-5 text-petal-700" />
               Ideas we love
             </h2>
-            <ul className="mt-3 grid gap-1.5 text-sm text-cocoa-600">
+            <ul className="mt-3 grid gap-1.5 text-sm text-ink-600">
               {ideas.map((idea) => (
                 <li key={idea} className="flex gap-2">
                   <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-petal-300" />
@@ -71,14 +71,14 @@ export default function CustomOrdersPage() {
 
           <ul className="grid gap-3 text-sm">
             <li className="flex gap-2.5">
-              <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-berry-700" />
+              <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-petal-700" />
               <span>
                 Most orders take {siteConfig.processingTime} to print. Tell us your date and we&apos;ll say
                 honestly if we can make it.
               </span>
             </li>
             <li className="flex gap-2.5">
-              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-berry-700" />
+              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-petal-700" />
               <span>Free pickup in Las Cruces, or we ship it to you.</span>
             </li>
           </ul>

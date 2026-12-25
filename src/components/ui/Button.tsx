@@ -13,8 +13,8 @@ const base =
 
 const variants: Record<Variant, string> = {
   // Rose does the work: every main action is berry pink.
-  primary: "border-transparent bg-berry-700 text-on-berry hover:bg-berry-900",
-  ghost: "border-cocoa-900 bg-transparent text-cocoa-900 hover:bg-petal-50",
+  primary: "border-transparent bg-action text-on-action hover:bg-action-dark",
+  ghost: "border-ink-900 bg-transparent text-ink-900 hover:bg-petal-50",
 };
 
 const sizes: Record<Size, string> = {

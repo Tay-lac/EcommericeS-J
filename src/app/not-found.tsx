@@ -10,7 +10,7 @@ export default function NotFound() {
         Page not found
       </p>
       <h1 className="mt-3 text-3xl">This page is still on the print bed.</h1>
-      <p className="mx-auto mt-4 max-w-[44ch] text-cocoa-600">
+      <p className="mx-auto mt-4 max-w-[44ch] text-ink-600">
         We&apos;re building the new shop one page at a time. Head back home to see what&apos;s ready.
       </p>
       <ButtonLink href="/" className="mt-8">

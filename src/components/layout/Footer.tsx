@@ -43,9 +43,9 @@ export function Footer() {
       <Container className="grid grid-cols-2 gap-8 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="col-span-2 md:col-span-1">
           <Link href="/" className="inline-block">
-            <Logo className="h-[30px]" />
+            <Logo className="h-24" />
           </Link>
-          <p className="mt-2 max-w-[36ch] text-cocoa-600">
+          <p className="mt-2 max-w-[36ch] text-ink-600">
             A family 3D printing studio in {siteConfig.location}. Get new drops and seasonal pieces first.
           </p>
           <NewsletterForm />
@@ -69,7 +69,7 @@ export function Footer() {
         </div>
       </Container>
 
-      <Container className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line py-5 text-sm text-cocoa-600">
+      <Container className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line py-5 text-sm text-ink-600">
         <p>
           © <CopyrightYear /> {siteConfig.name} · {siteConfig.location}
         </p>

@@ -27,12 +27,12 @@ export function CustomOrderTeaser() {
               >
                 <span
                   aria-hidden
-                  className="row-span-2 font-display text-[1.6rem] leading-none font-extrabold text-berry-700"
+                  className="row-span-2 font-display text-[1.6rem] leading-none font-extrabold text-petal-700"
                 >
                   {index + 1}
                 </span>
                 <strong className="font-semibold">{step.title}</strong>
-                <span className="text-[0.9rem] text-cocoa-600">{step.body}</span>
+                <span className="text-[0.9rem] text-ink-600">{step.body}</span>
               </li>
             ))}
           </ol>

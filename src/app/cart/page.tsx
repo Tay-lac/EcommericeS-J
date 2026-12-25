@@ -20,7 +20,7 @@ export default function CartPage() {
     <>
       <PageHeader title="Your cart" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Cart" }]} />
       <Container className="py-10 sm:py-14">
-        <Suspense fallback={<p className="py-16 text-center text-cocoa-600">Loading your cart…</p>}>
+        <Suspense fallback={<p className="py-16 text-center text-ink-600">Loading your cart…</p>}>
           <CartView layout="page" />
         </Suspense>
       </Container>

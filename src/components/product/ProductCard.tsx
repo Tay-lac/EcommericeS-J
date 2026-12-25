@@ -44,7 +44,7 @@ export function ProductCard({ product, className, priority }: ProductCardProps) 
           )}
         />
         {badge && (
-          <span className="absolute top-2.5 left-2.5 rounded-full bg-shell px-2.5 py-0.5 text-xs font-semibold text-cocoa-900">
+          <span className="absolute top-2.5 left-2.5 rounded-full bg-shell px-2.5 py-0.5 text-xs font-semibold text-ink-900">
             {badge}
           </span>
         )}
@@ -59,7 +59,7 @@ export function ProductCard({ product, className, priority }: ProductCardProps) 
             {product.title}
           </Link>
         </h3>
-        {product.subtitle && <p className="text-[0.82rem] leading-snug text-cocoa-600">{product.subtitle}</p>}
+        {product.subtitle && <p className="text-[0.82rem] leading-snug text-ink-600">{product.subtitle}</p>}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
           <span className="font-display text-lg leading-none font-bold tabular-nums">
             {formatMoney(product.price)}

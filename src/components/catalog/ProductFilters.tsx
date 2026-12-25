@@ -17,7 +17,7 @@ export type ProductFiltersProps = {
 function FilterGroup({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <div role="group" aria-labelledby={id}>
-      <h2 id={id} className="mb-2.5 font-sans text-sm font-semibold tracking-normal text-cocoa-600">
+      <h2 id={id} className="mb-2.5 font-sans text-sm font-semibold tracking-normal text-ink-600">
         {title}
       </h2>
       <ul className="flex flex-wrap gap-2">{children}</ul>
